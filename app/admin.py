@@ -113,6 +113,7 @@ def admin_login(body: LoginIn, request: Request):
 @router.post("/admin-api/logout")
 def admin_logout(request: Request, _=Depends(admin_required)):
     db.delete_admin_session(security.token_hash(request.cookies[COOKIE]))
+    db.log_admin("logout", "", ip_of(request))
     resp = JSONResponse({"ok": True})
     resp.delete_cookie(COOKIE, path="/")
     return resp
@@ -281,7 +282,8 @@ def list_images(_=Depends(admin_required)):
     rows = [dict(r, size=images.size_of(r["image"])) for r in db.admin_image_rows()]
     orphans = [{"name": n, "size": sz} for n, sz, age in files if n not in used and age > images.ORPHAN_MIN_AGE]
     hero = images.HERO.stat().st_size if images.HERO.exists() else 0
-    return {"products": rows, "orphans": orphans, "total_bytes": sum(sz for _, sz, _ in files), "hero_bytes": hero}
+    return {"products": rows, "orphans": orphans, "total_bytes": sum(sz for _, sz, _ in files), "hero_bytes": hero,
+            "slides": [dict(r, size=images.size_of(r["image"])) for r in db.hero_slides()], "farmers": db.admin_farmers_with_photos()}
 
 
 @router.delete("/admin-api/images/product/{pid}")
@@ -291,6 +293,20 @@ def clear_product_image(pid: int, request: Request, _=Depends(admin_required)):
         raise HTTPException(404, "Product not found.")
     images.remove(old)
     audit(request, "remove image", f"product {pid}")
+    _refresh("products")
+    return {"ok": True}
+
+
+@router.post("/admin-api/images/product/{pid}")
+def replace_product_image(pid: int, body: ImageIn, request: Request, _=Depends(admin_required)):
+    try: path=images.save(body.image_data)
+    except images.ImageError as e: raise HTTPException(422, str(e))
+    old=db.admin_set_product_image(pid,path)
+    if old is None:
+        images.remove(path)
+        raise HTTPException(404, "Product not found.")
+    if old: images.remove(old)
+    audit(request, "replace product photo", f"product {pid}")
     _refresh("products")
     return {"ok": True}
 
@@ -323,6 +339,46 @@ def set_hero(body: ImageIn, request: Request, _=Depends(admin_required)):
     except images.ImageError as e:
         raise HTTPException(422, str(e))
     audit(request, "replace home banner")
+    return {"ok": True}
+
+
+@router.post("/admin-api/images/slides")
+def add_slide(body: ImageIn, request: Request, _=Depends(admin_required)):
+    try: path=images.save(body.image_data)
+    except images.ImageError as e: raise HTTPException(422, str(e))
+    db.add_hero_slide(path)
+    audit(request, "add home banner slide")
+    return {"ok": True, "image": path}
+
+
+@router.delete("/admin-api/images/slides/{slide_id}")
+def remove_slide(slide_id: int, request: Request, _=Depends(admin_required)):
+    path=db.delete_hero_slide(slide_id)
+    if path is None: raise HTTPException(404, "Banner photo not found.")
+    images.remove(path)
+    audit(request, "delete home banner slide", f"slide {slide_id}")
+    return {"ok": True}
+
+
+@router.post("/admin-api/images/farmer/{farmer_id}")
+def set_farmer_photo(farmer_id: int, body: ImageIn, request: Request, _=Depends(admin_required)):
+    try: path=images.save(body.image_data)
+    except images.ImageError as e: raise HTTPException(422, str(e))
+    old=db.set_farmer_photo(farmer_id,path)
+    if old is None:
+        images.remove(path)
+        raise HTTPException(404, "Farmer not found.")
+    if old: images.remove(old)
+    audit(request, "replace farmer photo", f"farmer {farmer_id}")
+    return {"ok": True}
+
+
+@router.delete("/admin-api/images/farmer/{farmer_id}")
+def remove_farmer_photo(farmer_id: int, request: Request, _=Depends(admin_required)):
+    old=db.set_farmer_photo(farmer_id,"")
+    if old is None: raise HTTPException(404, "Farmer not found.")
+    if old: images.remove(old)
+    audit(request, "delete farmer photo", f"farmer {farmer_id}")
     return {"ok": True}
 
 
@@ -393,7 +449,7 @@ def _ping(url):
 
 @router.get("/admin-api/system")
 def system(_=Depends(admin_required)):
-    return {"sqlite": True, "postgis": geo.postgis_up(), "cache": cache.backend, "ollama": rag.ollama_up(),
+    return {"mongodb": db.ping(), "cache": cache.backend, "ollama": rag.ollama_up(),
             "vision": vision.status(),
             "osrm": _ping(f"{config.OSRM_URL}/nearest/v1/driving/77.59,12.97"), "faiss": rag.faiss is not None,
             "index": rag.STATE["meta"], "reference_rows": len(pricing._reference_rows())}
@@ -423,4 +479,3 @@ def rag_test(body: QuestionIn, _=Depends(admin_required)):
 def price_test(name: str = Query(min_length=2, max_length=60), unit: str = Query("kg", max_length=20),
                price: Optional[float] = Query(None, gt=0, le=100000), _=Depends(admin_required)):
     return pricing.price_reference(name, unit, 0, price, False)
-

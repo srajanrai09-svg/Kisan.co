@@ -1,6 +1,6 @@
 """Location features.
 
-PostGIS finds nearby farms. OSRM gives road distance and travel time.
+MongoDB Atlas finds nearby farms. OSRM gives road distance and travel time.
 If either service is down, the code falls back to straight-line maths so the app keeps working.
 """
 import logging
@@ -41,7 +41,7 @@ def resolve_pincode(pin, online=True):
     try:
         r = httpx.get("https://nominatim.openstreetmap.org/search",
                       params={"postalcode": pin, "country": "India", "format": "json", "limit": 1},
-                      headers={"User-Agent": "LocalFarmerMarket/1.0"}, timeout=3)
+                      headers={"User-Agent": "Harit/1.0"}, timeout=3)
         r.raise_for_status()
         hit = r.json()
         if hit:
@@ -54,62 +54,19 @@ def resolve_pincode(pin, online=True):
     return None
 
 
-# ---------------------------------------------------------------- PostGIS
-def _pg():
-    import psycopg
-
-    return psycopg.connect(config.PG_DSN, connect_timeout=2)
-
-
-def sync_postgis():
-    """Copy the farms from SQLite into PostGIS. Returns True if PostGIS is available."""
-    try:
-        with _pg() as c:
-            c.execute("CREATE EXTENSION IF NOT EXISTS postgis")
-            c.execute(
-                """CREATE TABLE IF NOT EXISTS farms (
-                     id INTEGER PRIMARY KEY, name TEXT NOT NULL, area TEXT,
-                     geog geography(Point, 4326) NOT NULL)"""
-            )
-            c.execute("CREATE INDEX IF NOT EXISTS farms_geog_idx ON farms USING GIST (geog)")
-            farms = db.farms()
-            for f in farms:
-                c.execute(
-                    """INSERT INTO farms (id, name, area, geog)
-                       VALUES (%s, %s, %s, ST_SetSRID(ST_MakePoint(%s, %s), 4326)::geography)
-                       ON CONFLICT (id) DO UPDATE
-                       SET name = EXCLUDED.name, area = EXCLUDED.area, geog = EXCLUDED.geog""",
-                    (f["id"], f["name"], f["area"], f["lng"], f["lat"]),
-                )
-            c.execute("DELETE FROM farms WHERE NOT (id = ANY(%s::int[]))", ([f["id"] for f in farms],))
-        log.info("PostGIS synced")
-        return True
-    except Exception as e:
-        log.warning("PostGIS unavailable (%s). Using straight-line search instead.", e.__class__.__name__)
-        return False
+# ---------------------------------------------------------------- Atlas geospatial search
+def sync_atlas_geo():
+    """Compatibility hook: farm coordinates are indexed directly in MongoDB Atlas."""
+    return db.ping()
 
 
-def postgis_up():
-    """Quick health check: can we connect and is PostGIS installed?"""
-    try:
-        with _pg() as c:
-            c.execute("SELECT PostGIS_Version()").fetchone()
-        return True
-    except Exception:
-        return False
+def atlas_geo_up():
+    """Compatibility name retained for the admin page; Atlas owns geo search now."""
+    return db.ping()
 
 
-def _nearby_postgis(lat, lng, radius_km, limit):
-    radius_m = radius_km * 1000 if radius_km else ANY_DISTANCE_M
-    with _pg() as c:
-        rows = c.execute(
-            """SELECT id, ST_Distance(geog, ST_SetSRID(ST_MakePoint(%s, %s), 4326)::geography) / 1000.0 AS km
-               FROM farms
-               WHERE ST_DWithin(geog, ST_SetSRID(ST_MakePoint(%s, %s), 4326)::geography, %s)
-               ORDER BY km LIMIT %s""",
-            (lng, lat, lng, lat, radius_m, limit),
-        ).fetchall()
-    return {r[0]: float(r[1]) for r in rows}
+def _nearby_atlas(lat, lng, radius_km, limit):
+    return db.nearby_farm_distances(lat, lng, radius_km, limit)
 
 
 def _nearby_python(lat, lng, radius_km, limit):
@@ -130,7 +87,7 @@ def nearby_farms(lat, lng, radius_km=50, limit=20, roads=True):
         return hit
 
     try:
-        found, engine = _nearby_postgis(lat, lng, radius_km, limit), "postgis"
+        found, engine = _nearby_atlas(lat, lng, radius_km, limit), "atlas"
     except Exception:
         found, engine = _nearby_python(lat, lng, radius_km, limit), "haversine"
 

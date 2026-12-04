@@ -1,4 +1,4 @@
-"""Local Farmer Market API.
+"""Harit local farmer marketplace API.
 
 Run:  uvicorn app.main:app --port 8000        (use ONE worker: live updates are kept in memory)
 Then open http://localhost:8000/ for the website, or http://localhost:8000/docs for the API.
@@ -7,7 +7,6 @@ import asyncio
 import json
 import logging
 import re
-import sqlite3
 import time
 from contextlib import asynccontextmanager
 from typing import Literal, Optional
@@ -15,8 +14,9 @@ from typing import Literal, Optional
 import httpx
 from fastapi import BackgroundTasks, Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.middleware.trustedhost import TrustedHostMiddleware
+from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel, Field, field_validator
 
 from . import admin, config, db, events, geo, images, notify, pricing, rag, security
@@ -34,26 +34,56 @@ UNIT_CHARS = re.compile(r"^[A-Za-z0-9 .]{1,20}$")
 async def lifespan(app):
     db.init()
     db.purge_sessions()
-    geo.sync_postgis()
+    geo.sync_atlas_geo()
     rag.load_or_build()
     log.info("Cache backend: %s", cache.backend)
     yield
 
 
 # /docs and /openapi.json list every API route, so they are off unless you set ENABLE_DOCS=1
-app = FastAPI(title="Local Farmer Market API", lifespan=lifespan,
+app = FastAPI(title="Harit API", lifespan=lifespan,
               docs_url="/docs" if config.ENABLE_DOCS else None, redoc_url=None,
               openapi_url="/openapi.json" if config.ENABLE_DOCS else None)
-app.add_middleware(CORSMiddleware, allow_origins=config.CORS_ORIGINS, allow_methods=["*"], allow_headers=["*"])
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=config.ALLOWED_HOSTS)
+if config.CORS_ORIGINS:
+    app.add_middleware(CORSMiddleware, allow_origins=config.CORS_ORIGINS,
+                       allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+                       allow_headers=["Authorization", "Content-Type", "X-Admin-Panel"])
 
 
 @app.middleware("http")
 async def security_headers(request: Request, call_next):
+    if config.FORCE_HTTPS and request.url.scheme != "https":
+        from fastapi.responses import RedirectResponse
+        return RedirectResponse(str(request.url.replace(scheme="https")), status_code=308)
     resp = await call_next(request)
     resp.headers["X-Content-Type-Options"] = "nosniff"
     resp.headers["Referrer-Policy"] = "no-referrer"
     resp.headers.setdefault("X-Frame-Options", "DENY")
+    resp.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=(self)"
+    resp.headers["Content-Security-Policy"] = (
+        "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; "
+        "form-action 'self'; img-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; "
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+        "script-src 'self' https://challenges.cloudflare.com; "
+        "frame-src https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com; "
+        "upgrade-insecure-requests"
+    )
+    if request.url.scheme == "https":
+        resp.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
     return resp
+
+
+@app.middleware("http")
+async def write_rate_limit(request: Request, call_next):
+    # Bound state-changing traffic on every API group; auth/admin also keep their tighter limits.
+    if request.method in {"POST", "PATCH", "PUT", "DELETE"} and request.url.path.startswith(("/auth/", "/admin-api/", "/products", "/orders", "/me", "/farmer/", "/chat")):
+        ip = request.client.host if request.client else "?"
+        key = f"write:{ip}"
+        if security.limiter.blocked(key, 180, 60):
+            raise HTTPException(429, "Too many requests. Please wait a minute and try again.")
+        security.limiter.hit(key, 60)
+    return await call_next(request)
 
 
 # ------------------------------------------------------------------ helpers
@@ -73,7 +103,7 @@ def check_pincode(v):
 
 
 def ts(s):
-    """SQLite stores UTC as 'YYYY-MM-DD HH:MM:SS'. Send ISO so the browser shows local time."""
+    """Stored UTC timestamps use 'YYYY-MM-DD HH:MM:SS'. Send ISO so the browser shows local time."""
     return s.replace(" ", "T") + "Z" if s else None
 
 
@@ -123,7 +153,7 @@ def customer_only(user=Depends(current_user)):
 
 
 def public_user(u):
-    return {k: u[k] for k in ("id", "role", "name", "phone", "farm_name", "area", "address", "pincode", "lat", "lng")}
+    return {k: u[k] for k in ("id", "role", "name", "phone", "farm_name", "area", "address", "pincode", "lat", "lng", "photo", "story", "years_farming")}
 
 
 def product_view(p, distance=None, mine=False):
@@ -131,6 +161,8 @@ def product_view(p, distance=None, mine=False):
          "qty": p["qty"], "organic": p["organic"], "description": p["description"],
          "image": p["image"] or None, "farm_id": p["farm_id"], "farm": p["farm"], "area": p["area"],
          "pincode": p["pincode"], "distance_km": distance, "created_at": ts(p["created_at"])}
+    d.update({"rating": p.get("rating"), "rating_count": p.get("rating_count") or 0, "like_count": p.get("like_count") or 0})
+    d.update({"farmer_photo": p.get("farmer_photo"), "farmer_story": p.get("farmer_story") or "", "years_farming": p.get("years_farming") or 0})
     if mine:
         d["active"] = p["active"]
     return d  # a farm's exact coordinates are never sent to other users
@@ -176,6 +208,9 @@ class RegisterIn(BaseModel):
     farm_name: Optional[str] = Field(default=None, max_length=80)
     lat: Optional[float] = Field(default=None, ge=-90, le=90)
     lng: Optional[float] = Field(default=None, ge=-180, le=180)
+    story: str = Field(default="", max_length=400)
+    years_farming: int = Field(default=0, ge=0, le=100)
+    captcha_token: Optional[str] = Field(default=None, max_length=4096)
 
     @field_validator("phone")
     @classmethod
@@ -206,6 +241,9 @@ class MeIn(BaseModel):
     pincode: Optional[str] = None
     lat: Optional[float] = Field(default=None, ge=-90, le=90)
     lng: Optional[float] = Field(default=None, ge=-180, le=180)
+    photo_data: Optional[str] = Field(default=None, max_length=3_000_000)
+    story: Optional[str] = Field(default=None, max_length=400)
+    years_farming: Optional[int] = Field(default=None, ge=0, le=100)
 
     @field_validator("pincode")
     @classmethod
@@ -310,12 +348,73 @@ class ChatIn(BaseModel):
 @app.get("/meta")
 def meta():
     return {"categories": db.category_names(), "emojis": db.category_emojis(), "units": config.UNITS,
-            "otp_max_attempts": config.OTP_MAX_ATTEMPTS, "sold": db.delivered_units_sold()}
+            "otp_max_attempts": config.OTP_MAX_ATTEMPTS, "sold": db.delivered_units_sold(),
+            "turnstile_site_key": config.TURNSTILE_SITE_KEY or None,
+            "captcha_required": config.REQUIRE_CAPTCHA}
 
 
 @app.get("/about")
 def about():
-    return {"sold": db.delivered_units_sold(), "statement": "Sales count includes completed, OTP-confirmed deliveries only."}
+    return {"sold": db.delivered_units_sold(), "stats": db.market_stats(), "farmers": db.farmer_cards(), "slides": db.hero_slides(),
+            "statement": "Sales count includes completed, OTP-confirmed deliveries only."}
+
+
+@app.get("/profile")
+def profile_page():
+    return FileResponse(config.BASE / "static" / "index.html")
+
+
+class RatingIn(BaseModel):
+    rating: int = Field(ge=1, le=5)
+
+
+@app.post("/products/{pid}/like")
+def like_product(pid: int, user=Depends(customer_only)):
+    if not db.get_product(pid):
+        raise HTTPException(404, "Product not found.")
+    liked = not bool(db.product_user_flags([pid], user["id"])[pid]["liked"])
+    return {"liked": liked, "count": db.toggle_like(pid, user["id"], liked)}
+
+
+@app.put("/products/{pid}/rating")
+def rate_product(pid: int, body: RatingIn, user=Depends(customer_only)):
+    if not db.get_product(pid):
+        raise HTTPException(404, "Product not found.")
+    r = db.rate_product(pid, user["id"], body.rating)
+    return {"rating": r["average"], "count": r["count"], "my_rating": body.rating}
+
+
+@app.get("/pincode-location")
+def pincode_location(request: Request, pincode: str = Query(..., min_length=6, max_length=6)):
+    """Return an approximate pincode center for signup when device GPS is unavailable."""
+    try:
+        pin = check_pincode(pincode)
+    except ValueError as e:
+        raise HTTPException(422, str(e))
+    ip = request.client.host if request.client else "?"
+    key = f"pincode-location:{ip}"
+    if security.limiter.blocked(key, 12, 300):
+        raise HTTPException(429, "Too many location lookups. Please wait a few minutes.")
+    security.limiter.hit(key, 300)
+    point = geo.resolve_pincode(pin)
+    if not point:
+        raise HTTPException(404, "We couldn't locate that pincode. Check it or try device location.")
+    return {"lat": point["lat"], "lng": point["lng"], "source": "pincode", "precision": "approximate"}
+
+
+@app.get("/reverse-location")
+def reverse_location(request: Request, lat: float = Query(..., ge=-90, le=90), lng: float = Query(..., ge=-180, le=180)):
+    ip=request.client.host if request.client else "?"
+    if security.limiter.blocked(f"reverse:{ip}", 12, 3600): raise HTTPException(429, "Too many location lookups.")
+    security.limiter.hit(f"reverse:{ip}",3600)
+    try:
+        r=httpx.get("https://nominatim.openstreetmap.org/reverse",params={"format":"jsonv2","lat":lat,"lon":lng,"zoom":14},headers={"User-Agent":"HaritLocalMarket/1.0"},timeout=4,follow_redirects=False)
+        data=r.json() if r.status_code==200 else {}
+        address=data.get("address",{})
+        label=", ".join(filter(None,[address.get("village") or address.get("town") or address.get("suburb"),address.get("county") or address.get("state_district"),address.get("state")] ))
+        return {"address":label or data.get("display_name","")[:180]}
+    except (httpx.HTTPError,ValueError):
+        return {"address":""}
 
 
 def _start_session(user_id):
@@ -324,8 +423,32 @@ def _start_session(user_id):
     return token
 
 
+def verify_signup_captcha(token, request):
+    if config.REQUIRE_CAPTCHA and not (config.TURNSTILE_SITE_KEY and config.TURNSTILE_SECRET_KEY):
+        raise HTTPException(503, "Signup verification is not configured. Contact the site administrator.")
+    if not (config.TURNSTILE_SITE_KEY and config.TURNSTILE_SECRET_KEY):
+        return  # local development may run without an external CAPTCHA provider
+    if not token:
+        raise HTTPException(400, "Complete the human verification challenge.")
+    try:
+        response = httpx.post(
+            "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+            data={"secret": config.TURNSTILE_SECRET_KEY, "response": token,
+                  "remoteip": request.client.host if request.client else ""},
+            timeout=4.0,
+            follow_redirects=False,
+        )
+        payload = response.json() if response.status_code == 200 else None
+        valid = isinstance(payload, dict) and payload.get("success") is True
+    except (httpx.HTTPError, ValueError):
+        valid = False
+    if not valid:
+        raise HTTPException(400, "Human verification failed. Please try again.")
+
+
 @app.post("/auth/register", status_code=201)
 def register(body: RegisterIn, request: Request, background: BackgroundTasks):
+    verify_signup_captcha(body.captcha_token, request)
     ip = request.client.host if request.client else "?"
     if security.limiter.blocked(f"reg:{ip}", 20, 3600):
         raise HTTPException(429, "Too many sign-ups from this device. Try again later.")
@@ -336,7 +459,7 @@ def register(body: RegisterIn, request: Request, background: BackgroundTasks):
         if (lat is None or lng is None):
             point = geo.resolve_pincode(body.pincode)
             if not point:
-                raise HTTPException(422, "Farm location is required. Press 'Use my farm's location'.")
+                raise HTTPException(422, "We couldn't locate that pincode. Check it or retry with device location.")
             lat, lng = point["lat"], point["lng"]
         if not (body.farm_name or "").strip():
             raise HTTPException(422, "Enter your farm name.")
@@ -346,11 +469,13 @@ def register(body: RegisterIn, request: Request, background: BackgroundTasks):
         uid = db.create_user(body.role, clean_text(body.name, 60), body.phone, security.hash_password(body.password),
                              clean_text(body.farm_name or "", 80) or None, clean_text(body.area, 60),
                              clean_text(body.address, 200), body.pincode, lat, lng)
-    except sqlite3.IntegrityError:
+    except db.DuplicateError:
         raise HTTPException(409, "This mobile number is already registered. Please log in.")
     if body.role == "farmer":
+        db.update_user(uid, story=clean_text(body.story, 400), years_farming=body.years_farming)
+    if body.role == "farmer":
         db.learn_pincode(body.pincode, lat, lng)
-        background.add_task(geo.sync_postgis)
+        background.add_task(geo.sync_atlas_geo)
         changed("products")
     return {"token": _start_session(uid), "user": public_user(db.user_by_id(uid))}
 
@@ -389,19 +514,27 @@ def me(user=Depends(current_user)):
 @app.patch("/me")
 def update_me(body: MeIn, background: BackgroundTasks, user=Depends(current_user)):
     f = body.model_dump(exclude_none=True)
+    photo_data = f.pop("photo_data", None)
+    old_photo = user.get("photo") or ""
+    if photo_data:
+        f["photo"] = _save_image_or_422(photo_data)
     for k, n in (("name", 60), ("farm_name", 80), ("area", 60), ("address", 200)):
         if k in f:
             f[k] = clean_text(f[k], n)
+    if "story" in f:
+        f["story"] = clean_text(f["story"], 400)
     if user["role"] == "customer":
         f.pop("lat", None)
         f.pop("lng", None)
         f.pop("farm_name", None)
     db.update_user(user["id"], **f)
+    if photo_data and old_photo:
+        images.remove(old_photo)
     if user["role"] == "farmer" and ("lat" in f or "lng" in f or "farm_name" in f or "area" in f):
         new = db.user_by_id(user["id"])
         if new["lat"] is not None:
             db.learn_pincode(new["pincode"], new["lat"], new["lng"])
-        background.add_task(geo.sync_postgis)
+        background.add_task(geo.sync_atlas_geo)
         changed("products")
         rag.schedule_reindex()
     return {"user": public_user(db.user_by_id(user["id"]))}
@@ -460,6 +593,12 @@ def list_products(
         out.sort(key=lambda t: (t[2], t[1], t[3]))
     # without any location: newest first, which is the order db.products() already returns
     items = [product_view(p, d) for d, _, _, _, p in out[:limit]]
+    flags = db.product_user_flags([p["id"] for p in items], user["id"] if user and user["role"] == "customer" else None)
+    for item in items:
+        item.update(flags.get(item["id"], {"liked": False, "my_rating": None}))
+    flags = db.product_user_flags([p["id"] for p in items], user["id"] if user and user["role"] == "customer" else None)
+    for item in items:
+        item.update(flags.get(item["id"], {"liked": False, "my_rating": None}))
     for it, (_, _, shared, _, _) in zip(items, out[:limit]):
         if prefix:
             it["pincode_match"] = shared
@@ -609,7 +748,7 @@ def accept_order(oid: int, user=Depends(farmer_only)):
 
 def _send_otp(o):
     otp = security.otp_for(o["id"], o["otp_nonce"])
-    notify.send_sms(o["customer_phone"], f"Your Local Farmer Market delivery OTP for order {bill_no(o)} is {otp}. "
+    notify.send_sms(o["customer_phone"], f"Your Harit delivery OTP for order {bill_no(o)} is {otp}. "
                                          f"Share it with the farmer only when you have received your order.")
 
 
@@ -757,9 +896,9 @@ async def _stream(request):
 def health():
     """Public and minimal. Service details are in the admin panel (System page)."""
     try:
-        with db.conn() as c:
-            c.execute("SELECT 1")
-        return {"ok": True}
+        if db.ping():
+            return {"ok": True}
+        raise HTTPException(503, "Database unavailable")
     except Exception:
         raise HTTPException(503, "Database unavailable")
 
@@ -767,9 +906,23 @@ def health():
 app.include_router(admin.router)
 
 
-# Product photos, then the website itself at "/". Registered last so the API routes win.
+# Product photos are stored privately; expose only images attached to an active public listing.
 config.UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
-app.mount("/uploads", StaticFiles(directory=config.UPLOAD_DIR), name="uploads")
+
+
+@app.get("/uploads/{name}", include_in_schema=False)
+def public_product_image(name: str):
+    if not images.NAME_RE.fullmatch(name):
+        raise HTTPException(404, "Image not found.")
+    public_path = f"uploads/{name}"
+    listed = db.image_is_public(public_path)
+    path = config.UPLOAD_DIR / name
+    if not listed or not path.is_file():
+        raise HTTPException(404, "Image not found.")
+    return FileResponse(path, headers={"Cache-Control": "public, max-age=3600"})
+
+
+# Website at "/". Registered last so the API routes win.
 if (config.BASE / "static").exists():
     app.mount("/", StaticFiles(directory=config.BASE / "static", html=True), name="site")
 

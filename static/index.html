@@ -3,12 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kisan.co – Local Farmer Market</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap">
+<title>Harit — Fresh, natural food from local farmers</title>
+<meta name="description" content="Shop fresh local produce directly from farmers with Harit." />
+<link rel="icon" type="image/svg+xml" href="/harit.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <style>
-  :root{--green:#2e7d32;--green-d:#1b5e20;--light:#e8f5e9;--ink:#1b1b1b;--muted:#666;--card:#fff;--bg:#f6f8f4;--line:#e3e8e0;--warn:#b71c1c;--amber:#b26a00}
+  :root{--green:#6f9f5b;--green-d:#1B4D3E;--light:#eaf2e7;--ink:#1b1b1b;--muted:#666;--card:#fff;--bg:#f6f8f4;--line:#e3e8e0;--warn:#b71c1c;--amber:#b26a00}
   *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  body{margin:0;font-family:Montserrat,system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
   header{background:var(--green);color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
   header h1{margin:0;font-size:1.2rem}
   .brand small{display:block;font-size:.78rem;opacity:.9}
@@ -123,7 +126,7 @@
     .noprint{display:none!important}
   }
 
-  /* ===== Kisan.co skin ===== */
+  /* ===== Harit visual system ===== */
   :root{--green:#1c1814;--green-d:#000;--light:#f1ede6;--ink:#1c1814;--muted:#6b645c;--bg:#faf8f5;--line:#e4dfd6}
   body{font-family:Inter,system-ui,Segoe UI,Roboto,sans-serif;line-height:1.5}
   h1,h2,h3,.brand h1,.bill h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
@@ -145,7 +148,7 @@
   input:focus,select:focus,textarea:focus{outline:2px solid #c9bfae;border-color:#1c1814}
   .toolbar input,.toolbar select{border-radius:99px;padding:11px 18px}
   #chatBtn,#chatHead,.msg.user{background:#1c1814}
-  .hero{min-height:360px;border-radius:16px;margin:0 0 22px;color:#fff;display:flex;align-items:flex-end;padding:34px;background:linear-gradient(90deg,rgba(12,10,8,.65),rgba(12,10,8,.15) 65%),url(/img/hero.jpg) center/cover}
+  .hero{min-height:360px;border-radius:16px;margin:0 0 22px;color:#fff;display:flex;align-items:flex-end;padding:34px;background:linear-gradient(90deg,rgba(12,10,8,.65),rgba(12,10,8,.15) 65%),url(img/hero.jpg) center/cover}
   .hero .eb{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px}
   .hero h2{font-size:clamp(2.6rem,7vw,4.6rem);line-height:1;margin:0 0 12px;color:#fff}
   .hero p{max-width:480px;margin:0 0 16px;font-size:1.05rem}
@@ -156,24 +159,27 @@
   /* Refined storefront palette and layout */
   :root{--green:#526c56;--green-d:#3c5140;--light:#e9eee7;--ink:#262a25;--muted:#72766e;--bg:#f6f5f0;--line:#e4e2d9;--accent:#b8765e;--card:#fffefa}
   body{background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6}
-  .announce{background:#303831;color:#f5f3ec;letter-spacing:.035em;padding:9px 14px}
+  .announce{background:#174e43;color:#f5f3ec;letter-spacing:.035em;padding:9px 14px;text-align:center;font-size:.78rem}
   header{position:sticky;top:0;z-index:30;background:rgba(248,247,242,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(80,90,76,.12);padding:14px clamp(16px,4vw,54px)}
-  header h1{font-size:2rem;color:var(--green-d)}
+  header h1{font:600 1.55rem/1.05 Inter,system-ui,sans-serif;letter-spacing:.02em;color:#174e43}
+  .brand{display:flex;align-items:center;gap:12px}.brand-mark{width:48px;height:48px;border:2px solid #174e43;border-radius:50%;display:grid;place-items:center;color:#174e43;font-size:1.35rem}
+  .brand small{letter-spacing:.11em;text-transform:uppercase;font-size:.62rem}
   nav button,#guestChip button{border-color:#d9ddd4;color:var(--ink);background:transparent;padding:9px 15px;transition:background .18s ease,color .18s ease,transform .18s ease}
   nav button:hover,#guestChip button:hover{background:#e9eee7;transform:translateY(-1px)}
   nav button.active,#guestChip button.solid{background:var(--green);border-color:var(--green);color:white}
   #userChip{color:var(--ink)} #logoutBtn{color:var(--ink)!important;border-color:#d9ddd4!important;background:transparent!important}
   main{max-width:1220px;padding:clamp(16px,3vw,34px)}
-  .hero{min-height:440px;border-radius:26px;padding:clamp(24px,5vw,58px);position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(26,34,27,.72),rgba(33,39,30,.14) 78%),url(/img/hero.jpg) center/cover;box-shadow:0 20px 55px rgba(42,48,38,.12)}
-  .hero h2{max-width:680px;font-size:clamp(3rem,7vw,5.6rem);letter-spacing:-.025em}
+  .hero{min-height:min(590px,72vh);border-radius:0;margin:calc(-1 * clamp(16px,3vw,34px)) calc(-1 * clamp(16px,3vw,34px)) 38px;padding:clamp(28px,7vw,100px);position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(10,29,24,.66),rgba(10,29,24,.16) 85%),url(img/hero.jpg) center/cover;box-shadow:none;align-items:center}
+  .hero h2{max-width:780px;font:400 clamp(3rem,7vw,5.6rem)/1.03 Inter,system-ui,sans-serif;letter-spacing:-.045em}
   .hero p{max-width:520px}.hero .eb{color:#e6d8bd}
-  .hero .btn{background:#f5f1e7;color:#354335;border:1px solid rgba(255,255,255,.55);padding:13px 24px}
+  .hero .btn{background:#f5f1e7;color:#174e43;border:1px solid rgba(255,255,255,.55);padding:14px 32px;border-radius:0;letter-spacing:.16em;text-transform:uppercase;transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+  .hero .btn:hover{transform:translateY(2px)}
   .hero-count{position:absolute;right:clamp(18px,4vw,46px);top:clamp(18px,4vw,42px);min-width:190px;padding:18px 22px;border:1px solid rgba(255,255,255,.38);border-radius:18px;background:rgba(248,247,242,.9);color:#303831;backdrop-filter:blur(10px)}
   .hero-count b{display:block;font:400 2.8rem/1.1 "Instrument Serif",Georgia,serif;color:var(--green-d)}
   .hero-count span{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:#687064}
-  .home-about{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,.7fr);gap:24px;align-items:center;background:#ecefe8;border:1px solid #e0e5dc;border-radius:22px;padding:clamp(22px,4vw,38px);margin:0 0 30px}
-  .home-about h2{font-size:clamp(2rem,4vw,3rem);margin:4px 0 10px;color:#394b3d}
-  .home-about p{max-width:700px;margin:0;color:#626a60}.home-about .about-proof{border-left:1px solid #cfd8cc;padding-left:24px;color:#596657}
+  .home-about{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(240px,.65fr);gap:24px;align-items:center;background:#174e43;border:0;border-radius:0;padding:clamp(28px,5vw,68px);margin:34px calc(-1 * clamp(16px,3vw,34px));color:#fff}
+  .home-about h2{font:400 clamp(2rem,4vw,3.2rem)/1.1 Inter,system-ui,sans-serif;margin:4px 0 14px;color:#fff}
+  .home-about p{max-width:700px;margin:0;color:#e2ece6}.home-about .about-proof{border-left:1px solid #9bb4a9;padding-left:24px;color:#fff}
   .home-about .btn{margin-top:16px}.toolbar{gap:12px;margin:24px 0 14px}
   input,select,textarea{border-color:#dedfd6;border-radius:12px;background:#fffefa;padding:12px 14px;color:var(--ink)}
   input:focus,select:focus,textarea:focus{outline:3px solid rgba(82,108,86,.18);border-color:var(--green)}
@@ -191,12 +197,62 @@
   .qty button:hover{background:#e1e9df}.status{background:#edf1e9;border-radius:12px;padding:11px 15px}.status.warn{background:#f6eee3}
   .metric{color:var(--green-d)}.panel{padding:22px}footer{padding:26px 16px;color:#73766f}
   @media(max-width:680px){.hero{min-height:500px;align-items:flex-end}.hero-count{top:16px;left:16px;right:auto;min-width:150px;padding:13px 16px}.hero-count b{font-size:2.2rem}.home-about{grid-template-columns:1fr}.home-about .about-proof{border-left:0;border-top:1px solid #cfd8cc;padding:16px 0 0}}
+  .section-heading{text-align:center;margin:38px 0 22px;font:400 clamp(1.8rem,3.4vw,2.4rem)/1.2 Inter,system-ui,sans-serif;color:#173c35}
+  .section-kicker{text-align:center;color:#6c756d;letter-spacing:.15em;text-transform:uppercase;font-size:.72rem;margin:0 0 8px}
+  .category-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+  .category-tile{position:relative;min-height:150px;overflow:hidden;border:0;cursor:pointer;background:linear-gradient(145deg,#d6dfd2,#a8b8aa);color:#132a24;display:grid;place-items:center;transition:transform .22s cubic-bezier(.2,.8,.2,1),filter .22s}
+  .category-tile:nth-child(4n+2){background:linear-gradient(145deg,#e5d9c7,#bd9f79)}.category-tile:nth-child(4n+3){background:linear-gradient(145deg,#ead7d2,#c58d81)}.category-tile:nth-child(4n){background:linear-gradient(145deg,#d7d8cf,#929b85)}
+  .category-tile:hover{transform:translateY(-5px) scale(1.015);filter:saturate(1.1)}.category-tile .cat-icon{font-size:3rem;filter:drop-shadow(0 4px 4px #ffffff99);transition:transform .3s}.category-tile:hover .cat-icon{transform:translateY(-4px) rotate(-5deg)}
+  .category-tile strong{position:absolute;inset:auto 0 0;background:#ffffffd9;padding:10px;text-align:center;font-size:1.05rem;letter-spacing:.035em}
+  .harvest-section{padding:10px 0 34px}.harvest-section .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .story-strip{display:grid;grid-template-columns:1fr 1fr;background:#f0eee7;margin:32px calc(-1 * clamp(16px,3vw,34px));min-height:300px}
+  .story-image{background:linear-gradient(0deg,#173c3533,#173c3500),url(img/hero.jpg) center 68%/cover;min-height:300px}
+  .story-copy{padding:clamp(26px,5vw,64px);align-self:center}.story-copy h2{font:400 clamp(2rem,4vw,3rem)/1.1 Inter,system-ui,sans-serif;color:#174e43}.story-copy p{max-width:600px}
+  .values-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:32px 0}.value-card{padding:20px;border-top:1px solid #b9c6b9}.value-card b{color:#174e43;font-size:1.05rem}
+  .section-link{display:block;margin:26px auto 0;max-width:300px;width:100%;padding:14px;border:0;background:#174e43;color:#fff;letter-spacing:.15em;text-transform:uppercase;cursor:pointer}
+  .hero .eb{animation:stage-in .7s both}.hero h2{animation:stage-in .78s .12s both}.hero>div>p:not(.eb){animation:stage-in .8s .23s both}.hero .btn{animation:stage-in .8s .35s both}
+  .hero-count{animation:count-float 5s 1s ease-in-out infinite}.btn:active,.section-link:active,.category-tile:active{transform:scale(.96,.98)}
+  .reveal-ready .reveal{opacity:0;transform:translateY(20px) scale(.985)}.reveal-ready .reveal.in-view{opacity:1;transform:translateY(0) scale(1);transition:opacity .55s ease,transform .65s cubic-bezier(.2,.8,.2,1)}
+  #products .card:nth-child(4n+1){transition-delay:0ms}#products .card:nth-child(4n+2){transition-delay:70ms}#products .card:nth-child(4n+3){transition-delay:140ms}#products .card:nth-child(4n+4){transition-delay:210ms}
+  .card.added{animation:feedback-pop .48s cubic-bezier(.2,1.8,.4,1)}
+  @keyframes stage-in{0%{opacity:0;transform:translateY(18px)}72%{opacity:1;transform:translateY(-3px)}100%{opacity:1;transform:translateY(0)}}@keyframes feedback-pop{0%{transform:scale(1)}38%{transform:scale(1.055,.94)}70%{transform:scale(.99,1.02)}100%{transform:scale(1)}}@keyframes count-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  @media(max-width:900px){.category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.harvest-section .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:560px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.category-tile{min-height:125px}.story-strip{grid-template-columns:1fr}.story-image{min-height:220px}.values-row{grid-template-columns:1fr}.harvest-section .grid{grid-template-columns:1fr}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal-ready .reveal{opacity:1;transform:none}}
+  /* Motion system: restrained feedback with a complete reduced-motion fallback. */
+  :root{--motion-enter:cubic-bezier(.16,1,.3,1);--motion-snap:cubic-bezier(.2,.85,.25,1)}
+  .hero h2{animation:hero-arrive .9s var(--motion-enter) both}
+  .hero .eb,.hero p,.hero .btn{animation:hero-arrive .7s var(--motion-enter) both;animation-delay:.12s}
+  .hero .btn{animation-name:hero-arrive,button-ready;animation-duration:.7s,1.25s;animation-delay:.12s,.85s;animation-iteration-count:1,1}
+  .hero-count{animation:count-pop .85s var(--motion-enter) .2s both}
+  .btn:active,nav button:active,.qty button:active{transform:scaleX(1.045) scaleY(.89);transition-duration:.09s}
+  .btn:focus-visible,nav button:focus-visible,.qty button:focus-visible{outline:3px solid #d6a66f;outline-offset:3px}
+  .card{transform-origin:50% 100%;will-change:transform;transition:transform .28s var(--motion-snap),border-color .2s ease,box-shadow .28s ease}
+  .card:hover{transform:translateY(-5px) rotate(-.35deg) scale(1.012)}
+  .card .photo{transition:transform .55s var(--motion-enter),filter .3s ease}
+  .card:hover .photo{transform:scale(1.035);filter:saturate(1.06)}
+  .reveal-ready .reveal{opacity:0;transform:translateY(22px) scale(.985);transition:opacity .65s var(--motion-enter),transform .75s var(--motion-enter)}
+  .reveal-ready .reveal.in-view{opacity:1;transform:none}
+  .grid .card:nth-child(4n+1){transition-delay:0ms}.grid .card:nth-child(4n+2){transition-delay:65ms}.grid .card:nth-child(4n+3){transition-delay:130ms}.grid .card:nth-child(4n){transition-delay:195ms}
+  .success-pop{animation:success-pop .48s var(--motion-enter)}
+  .password-control{display:flex;align-items:stretch;gap:8px}.password-control input{flex:1;min-width:0}.password-control button{border:1px solid #cdd5ca;border-radius:10px;background:#f7f8f4;color:var(--green-d);padding:0 14px;font:inherit;font-size:.9rem;cursor:pointer}.password-control button:hover{background:#e9eee7}
+  @keyframes hero-arrive{from{opacity:0;transform:translate3d(0,24px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+  @keyframes count-pop{0%{opacity:0;transform:translate3d(24px,-20px,0) rotate(3deg) scale(.88)}60%{opacity:1;transform:translate3d(-4px,3px,0) rotate(-1deg) scale(1.04)}80%{transform:translate3d(1px,-1px,0) rotate(.35deg) scale(.99)}100%{transform:none}}
+  @keyframes button-ready{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}45%{box-shadow:0 0 0 7px rgba(255,255,255,.18)}}
+  @keyframes success-pop{0%{transform:scale(.96)}55%{transform:scale(1.045)}100%{transform:scale(1)}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal-ready .reveal{opacity:1;transform:none}}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--green-d)}.brand h1{letter-spacing:.16em;text-transform:uppercase;font-weight:700}.brand-logo{width:62px;height:62px}.hero-controls{position:absolute;bottom:20px;right:25px;display:flex;align-items:center;gap:8px}.hero-controls button,.hero-dot{width:34px;height:34px;border-radius:50%;border:1px solid #fff;background:#ffffffd9;color:var(--green-d);cursor:pointer}.hero-dot{width:10px;height:10px;padding:0}.hero-dot.active{background:#1B4D3E}
+  .product-stars{color:#d89112;letter-spacing:2px}.half-star{background:linear-gradient(90deg,#d89112 50%,#c8c8c8 50%);-webkit-background-clip:text;background-clip:text;color:transparent}.like-btn{border:1px solid #d8ddd5;border-radius:999px;background:#fff;color:#1B4D3E;padding:5px 10px;cursor:pointer}.like-btn[aria-pressed=true]{color:#ba3651}.product-card-top{display:flex;justify-content:flex-end;margin-bottom:4px}.rating-submit{display:flex;gap:5px;margin:8px 0}.rating-submit button{border:0;background:transparent;color:#d89112;font-size:1.5rem;cursor:pointer}
+  .about-hero{min-height:390px;display:flex;align-items:center;padding:clamp(24px,7vw,90px);color:#fff;background:linear-gradient(90deg,#071c18d9,#071c1833),url(img/hero.jpg) center 55%/cover}.about-hero>div{max-width:650px}.about-hero h1{font-size:clamp(2.5rem,6vw,4.5rem);line-height:1.05}.about-section{padding:clamp(28px,5vw,70px) clamp(18px,4vw,60px)}.about-section>p,.about-section>h2{max-width:950px;margin-left:auto;margin-right:auto}.about-section>p:not(.section-kicker){line-height:1.8}.promise{background:#1B4D3E;color:#fff;text-align:center}.promise .section-kicker{color:#d3e4d6}.farmer-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.farmer-card{border:1px solid #dce2d9;border-radius:14px;overflow:hidden;padding-bottom:16px}.farmer-card img{width:100%;height:190px;object-fit:cover;background:#f4f5ef}.farmer-card h3,.farmer-card p,.farmer-card button{margin:8px 14px}.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;text-align:center}.stat-card{padding:20px;background:#f4f7f1;border-radius:14px}.stat-card strong{display:block;font-size:clamp(2rem,5vw,3.5rem);color:#1B4D3E}.about-cta{text-align:center;padding:20px 0 48px}.profile-photo-wrap{display:flex;align-items:center;gap:14px;margin:12px 0}.profile-photo{width:94px;height:94px;border-radius:50%;object-fit:cover;border:2px solid #1B4D3E;background:#fff}
+  @media(max-width:680px){.stats-grid{grid-template-columns:repeat(2,1fr)}.hero-controls{right:14px;bottom:14px}}
+  .app-loader{position:fixed;inset:0;z-index:99;background:#f8f7f2;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1B4D3E;gap:8px;transition:opacity .3s ease}.app-loader img{width:88px}.app-loader strong{letter-spacing:.22em}.app-loader span{font-size:.8rem;color:#70776f}.app-loader.done{opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
+<div id="appLoader" class="app-loader"><img src="/harit.svg" alt=""><strong>HARIT</strong><span>Fresh · Natural · Local</span></div>
 <div class="announce">Local harvest · Direct from farmers · Sales count reflects completed deliveries</div>
 <header>
-  <div class="brand"><h1>Kisan.co</h1><small>Local Farmer Market</small></div>
+  <a class="brand" href="/" aria-label="Harit home"><img class="brand-logo" src="/harit.svg" alt="Harit"><div><h1>Harit</h1><small>Fresh · Natural · Local</small></div></a>
   <nav id="nav"></nav>
   <div id="guestChip" class="hidden"><button type="button" id="guestLogin">Log in</button><button type="button" class="solid" id="guestReg">Register</button></div>
   <div id="userChip" class="hidden"><span id="liveDot" title="Live updates"></span><span id="whoami"></span><button class="btn small ghost" id="logoutBtn" style="color:#fff;border-color:#fff;background:transparent">Log out</button></div>
@@ -215,7 +271,7 @@
 
       <form id="loginForm" class="stack" novalidate>
         <div><label for="lPhone">Mobile number</label><input id="lPhone" inputmode="numeric" autocomplete="username" placeholder="10-digit mobile number" style="width:100%"></div>
-        <div><label for="lPass">Password</label><input id="lPass" type="password" autocomplete="current-password" style="width:100%"></div>
+        <div><label for="lPass">Password</label><div class="password-control"><input id="lPass" type="password" autocomplete="current-password"><button id="lPassToggle" type="button" aria-label="Show password" aria-pressed="false">Show</button></div></div>
         <div class="err" id="lErr" role="alert"></div>
         <button class="btn" type="submit">Log in</button>
       </form>
@@ -230,10 +286,12 @@
         </div>
         <div><label for="rName">Your name</label><input id="rName" autocomplete="name" style="width:100%"></div>
         <div><label for="rPhone">Mobile number</label><input id="rPhone" inputmode="numeric" autocomplete="username" placeholder="10-digit mobile number" style="width:100%"></div>
-        <div><label for="rPass">Password (at least 8 characters)</label><input id="rPass" type="password" autocomplete="new-password" style="width:100%"></div>
+        <div><label for="rPass">Password (at least 8 characters)</label><div class="password-control"><input id="rPass" type="password" autocomplete="new-password"><button id="rPassToggle" type="button" aria-label="Show password" aria-pressed="false">Show</button></div></div>
         <div id="farmBlock" class="hidden" style="display:grid;gap:12px">
           <div><label for="rFarm">Farm name</label><input id="rFarm" style="width:100%"></div>
           <div><label for="rArea">Village / area</label><input id="rArea" style="width:100%"></div>
+          <div><label for="rYears">Years farming</label><input id="rYears" type="number" min="0" max="100" value="0" style="width:100%"></div>
+          <div><label for="rStory">Farmer story (optional)</label><textarea id="rStory" maxlength="400" rows="3" style="width:100%"></textarea></div>
           <div>
             <button class="btn ghost small" type="button" id="rLocBtn">📍 Use my farm's location</button>
             <div class="muted" id="rLocStatus">Needed so nearby customers can find you. Only the distance is shown to them, never your exact spot.</div>
@@ -241,6 +299,7 @@
         </div>
         <div><label for="rPin">Pincode</label><input id="rPin" inputmode="numeric" maxlength="6" placeholder="6 digits" style="width:100%"></div>
         <div><label for="rAddr" id="rAddrLbl">Delivery address (you can change it at checkout)</label><input id="rAddr" autocomplete="street-address" style="width:100%"></div>
+        <div id="signupCaptcha" class="hidden"><label>Human verification</label><div id="turnstileWidget"></div><span class="muted">A short verification helps protect account signup.</span></div>
         <div class="err" id="rErr" role="alert"></div>
         <button class="btn" type="submit">Create account</button>
       </form>
@@ -250,17 +309,20 @@
   <!-- ============ CUSTOMER ============ -->
   <section id="customer" class="hidden">
     <div id="tab-shop" class="tab">
-      <div class="hero"><div><p class="eb">Grown nearby · Sold directly</p><h2>Good food, closer to home.</h2><p>Browse harvests listed by local farmers. See what is available, compare details and order directly from the farm.</p><button class="btn" type="button" onclick="document.getElementById('q').scrollIntoView({behavior:'smooth',block:'center'})">Explore the harvest</button></div><div class="hero-count" aria-live="polite"><b id="homeSoldCount">—</b><span>completed deliveries</span></div></div>
-      <section class="home-about" aria-labelledby="homeAboutTitle"><div><p class="eb" style="margin:0;color:#72816f;font-size:.76rem;letter-spacing:.13em;text-transform:uppercase">About Kisan.co</p><h2 id="homeAboutTitle">A more direct way to shop local.</h2><p>Farmers list their own products, customers order from those listings, and the market records a sale only after delivery is confirmed. Ratings come from completed purchases; no testimonials or sales are filled in for display.</p><button class="btn ghost small" type="button" id="homeAboutMore">How the marketplace works</button></div><div class="about-proof"><strong>Clear product details</strong><p>Descriptions, available stock and verified purchase ratings appear with each listing.</p><strong>Sales counted from records</strong><p id="homeSalesNote">Only completed deliveries are counted.</p></div></section>
+      <div class="hero" id="homeHero"><div><p class="eb">A bold new addition to your pantry</p><h2>Good food, rooted in tradition.</h2><p>Discover native grains, pulses and seasonal produce, grown by local farming communities and listed by the people who harvest them.</p><button class="btn" type="button" id="exploreHarvest">Shop the harvest</button></div><div class="hero-count" aria-live="polite"><b id="homeSoldCount">—</b><span>completed deliveries</span></div><div class="hero-controls"><button id="heroPrev" aria-label="Previous banner">‹</button><div id="heroDots"></div><button id="heroNext" aria-label="Next banner">›</button></div></div>
+      <p class="section-kicker">From our farming communities</p><h2 class="section-heading">Browse by category</h2><div class="category-grid" id="categoryGrid" aria-label="Product categories"></div>
       <div id="guestNote" class="guestNote hidden">👋 You are browsing as a guest. <a href="#" id="guestNoteLogin">Log in or register</a> (at the side) when you want to order. Farmers also list their produce after logging in.</div>
-      <div class="toolbar">
+      <section class="harvest-section" aria-labelledby="harvestTitle"><p class="section-kicker">Grown with care, shared with you</p><h2 id="harvestTitle" class="section-heading">Explore the harvest</h2><div class="toolbar">
         <input id="q" type="search" placeholder="Search tomato, mango, a farm or a place..." aria-label="Search products">
         <input id="pinBox" inputmode="numeric" maxlength="6" placeholder="Pincode" aria-label="Search by pincode">
         <select id="cat" aria-label="Category"></select>
         <button class="btn ghost" id="gpsBtn" type="button">📍 Use my location</button>
       </div>
       <div id="shopStatus" class="status"></div>
-      <div id="products" class="grid"></div>
+      <div id="products" class="grid"></div><button class="section-link" id="showAllProducts" type="button">View available produce</button></section>
+      <section class="home-about" aria-labelledby="homeAboutTitle"><div><p class="eb" style="margin:0;color:#d9e7dc;font-size:.76rem;letter-spacing:.13em;text-transform:uppercase">Our commitment</p><h2 id="homeAboutTitle">A movement that starts at the farm.</h2><p>Every listing comes from a farmer on Harit. We connect growers and nearby customers, and count a sale only when a delivery is confirmed.</p><button class="btn ghost small" type="button" id="homeAboutMore">About Harit</button></div><div class="about-proof"><strong>Rooted in local knowledge</strong><p>Native crops and careful growing practices sustain resilient communities.</p><strong>Fair, direct exchange</strong><p id="homeSalesNote">Orders are paid directly to the farmer on delivery.</p></div></section>
+      <section class="story-strip" aria-label="Our story"><div class="story-image" role="img" aria-label="A glimpse of farm produce"></div><div class="story-copy"><p class="section-kicker" style="text-align:left">From seed to doorstep</p><h2>Good food carries a story.</h2><p>Behind each harvest is a farmer, a place, and knowledge passed from one season to the next. Shop directly from the people who grow your food.</p><button class="btn" type="button" id="storyAbout">Discover our story</button></div></section>
+      <section aria-label="How local shopping works"><p class="section-kicker">Simple, direct, local</p><h2 class="section-heading">A better way to shop</h2><div class="values-row"><div class="value-card"><b>01 · Choose your harvest</b><p>Browse current listings, prices, quantities and verified purchase ratings.</p></div><div class="value-card"><b>02 · Order from the farmer</b><p>Place your order with the farmer who listed the produce.</p></div><div class="value-card"><b>03 · Confirm at delivery</b><p>Pay the farmer directly when your order arrives.</p></div></div></section>
     </div>
 
     <div id="tab-cart" class="tab hidden">
@@ -286,7 +348,16 @@
       <h2 style="margin-top:0">My orders</h2>
       <div id="cOrders"></div>
     </div>
-    <div id="tab-about" class="tab hidden"><div class="panel"><p class="muted">OUR MARKET</p><h2>A local marketplace with transparent records.</h2><p>Kisan.co connects customer orders with products listed by farmers. This count updates from delivered orders confirmed with a delivery OTP.</p><div class="metric" id="soldCount">—</div><strong>confirmed deliveries</strong><p class="muted" id="salesNote">No pending or cancelled orders are included.</p><div id="aboutOrders" class="muted"></div></div></div>
+    <div id="tab-about" class="tab hidden">
+      <section class="about-hero"><div><p class="section-kicker">Our Story</p><h1>Good food begins with the people who grow it.</h1><p>Harit began with a simple idea: the person who grows your food should be known, fairly paid and proud of their work.</p></div></section>
+      <section class="about-section"><p class="section-kicker">Our Story</p><h2>Food with a place and a person behind it.</h2><p>We connect local customers with small and marginal farming families growing millets, pulses, rice and spices while keeping indigenous seeds alive. Every product page can tell you the farmer's name, village and story.</p></section>
+      <section class="about-section"><p class="section-kicker">Meet Our Farmers</p><h2>Growing with care, season after season.</h2><div id="farmerCards" class="farmer-cards"></div></section>
+      <section class="about-section"><p class="section-kicker">Why connect with farmers</p><h2>A stronger connection makes a better food system.</h2><div class="values-row"><div class="value-card"><b>Fair income</b><p>Fewer middlemen help more value reach farming families.</p></div><div class="value-card"><b>Trust and transparency</b><p>Know who grew your food and where it comes from.</p></div><div class="value-card"><b>Fresh, healthy food</b><p>Shop seasonal produce close to its source.</p></div><div class="value-card"><b>Living biodiversity</b><p>Support traditional crops, stronger villages and chemical-free farming.</p></div></div></section>
+      <section class="about-section"><p class="section-kicker">How It Works</p><h2>From a farmer's listing to your door.</h2><div class="values-row"><div class="value-card"><b>01 · Farmers list produce</b><p>Growers share what is ready to harvest.</p></div><div class="value-card"><b>02 · Browse, like and rate</b><p>Discover food and share your experience.</p></div><div class="value-card"><b>03 · Place your order</b><p>Order directly from the farmer.</p></div><div class="value-card"><b>04 · Fresh to your door</b><p>The farmer is paid fairly when your order arrives.</p></div></div></section>
+      <section class="about-section promise"><p class="section-kicker">Our Promise</p><h2>Fair prices for farmers. Honest quality for you. Respect for the land.</h2></section>
+      <section class="about-section"><p class="section-kicker">Harit in numbers</p><div id="aboutStats" class="stats-grid"></div></section>
+      <div class="about-cta"><button class="btn" id="aboutShopNow" type="button">Shop Now</button></div>
+    </div>
     <div id="tab-detail" class="tab hidden"><button class="btn ghost small" type="button" id="detailBack">← Back to shop</button><div id="productDetail" class="panel"></div><h2>More from nearby farms</h2><div id="relatedProducts" class="grid"></div></div>
   </section>
 
@@ -331,7 +402,7 @@
   </section>
 </main>
 
-<section id="tab-profile" class="tab hidden" style="max-width:1100px;margin:0 auto;padding:16px"><div class="panel"><p class="muted">ACCOUNT</p><h2>My details</h2><form id="profileForm" class="stack"><div><label for="profileName">Name</label><input id="profileName" required minlength="2" maxlength="60" style="width:100%"></div><div id="profileFarmBlock" class="hidden"><label for="profileFarm">Farm name</label><input id="profileFarm" maxlength="80" style="width:100%"><label for="profileArea">Village / area</label><input id="profileArea" maxlength="60" style="width:100%"></div><div><label for="profileAddress">Address</label><input id="profileAddress" maxlength="200" style="width:100%"></div><div><label for="profilePin">Pincode</label><input id="profilePin" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required style="width:100%"></div><div class="err" id="profileErr"></div><button class="btn" type="submit">Save my details</button></form><p class="muted">For your safety, mobile number and account role cannot be changed here.</p></div></section>
+<section id="tab-profile" class="tab hidden" style="max-width:1100px;margin:0 auto;padding:16px"><div class="panel profile-panel"><p class="muted">ACCOUNT</p><h2>My Profile</h2><div class="profile-photo-wrap"><img id="profilePhoto" class="profile-photo" src="/harit.svg" alt="Profile photo"><label class="btn ghost small" for="profilePhotoFile">Edit photo</label><input id="profilePhotoFile" class="hidden" type="file" accept="image/jpeg,image/png,image/webp"><img id="profilePhotoPreview" class="profile-photo hidden" alt="Photo preview"></div><form id="profileForm" class="stack"><div><label for="profileName">Name</label><input id="profileName" required minlength="2" maxlength="60" style="width:100%"></div><p class="muted" id="profileContact"></p><div id="profileFarmBlock" class="hidden"><label for="profileFarm">Farm name</label><input id="profileFarm" maxlength="80" style="width:100%"><label for="profileArea">Village / area</label><input id="profileArea" maxlength="60" style="width:100%"><label for="profileYears">Years farming</label><input id="profileYears" type="number" min="0" max="100" style="width:100%"><label for="profileStory">Farmer story</label><textarea id="profileStory" maxlength="400" rows="3" style="width:100%"></textarea></div><div><label for="profileAddress">Saved location / address</label><input id="profileAddress" maxlength="200" style="width:100%"></div><div><label for="profilePin">Pincode</label><input id="profilePin" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required style="width:100%"></div><div class="err" id="profileErr"></div><button class="btn" type="submit">Save my details</button></form><p class="muted">Your phone and account role cannot be changed here.</p></div></section>
 
 <div id="billModal" class="hidden" role="dialog" aria-label="Bill"></div>
 
@@ -345,589 +416,9 @@
   </form>
 </div>
 
-<footer><a href="#/about" id="aboutLink">About Kisan.co</a> · Pay the farmer directly on delivery. Your customer location is used only to sort products and is never stored.</footer>
+<footer><a href="#/about" id="aboutLink">About Harit</a> · Pay the farmer directly on delivery. Your customer location is used only to sort products and is never stored.</footer>
 
-<script>
-"use strict";
-// Opened as a file, the page talks to localhost:8000. Served by the backend, it uses the same address.
-const API_BASE = location.protocol === "file:" ? "http://localhost:8000" : "";
-const $ = id => document.getElementById(id);
-const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const money = n => "₹" + (Math.round(n * 100) / 100).toLocaleString("en-IN", {maximumFractionDigits: 2});
-const when = iso => iso ? new Date(iso).toLocaleString("en-IN", {dateStyle: "medium", timeStyle: "short"}) : "";
-const EMOJI = {Vegetables:"🥦",Fruits:"🍎",Dairy:"🥛",Grains:"🌾",Pulses:"🫘",Spices:"🧂","Eggs & Meat":"🥚","Honey & Oils":"🍯",Flowers:"🌼",Other:"🧺"};
-const STATUS = {placed:"Placed", accepted:"Accepted", out_for_delivery:"Out for delivery", delivered:"Delivered", cancelled:"Cancelled"};
-
-function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
-function lsSet(k, v){ try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch(e){} }
-function debounce(fn, ms){ let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; }
-
-let token = lsGet("fm_token"), me = null, meta = {categories: [], units: []};
-let gps = null, lastOrigin = null, roadInfo = {}, products = [], cart = {}, myProducts = [], orders = [];
-let gpsDenied = false, es = null, lastV = null;
-let selectedProduct = null, salesSummary = {units: 0, orders: 0};
-const editDraft = {}, otpDraft = {};
-
-function toast(msg){
-  const t = document.createElement("div"); t.className = "toast"; t.textContent = msg;
-  document.body.appendChild(t); setTimeout(() => t.remove(), 3500);
-}
-
-// ---------------------------------------------------------------- API
-function errText(d, status){
-  if (d && typeof d.detail === "string") return d.detail;
-  if (d && Array.isArray(d.detail) && d.detail.length){
-    const e = d.detail[0], f = (e.loc || []).slice(-1)[0];
-    return (f ? f + ": " : "") + String(e.msg).replace(/^Value error, /, "");
-  }
-  return "Something went wrong (" + status + ").";
-}
-async function api(path, opt = {}){
-  const headers = {};
-  if (opt.body) headers["Content-Type"] = "application/json";
-  if (token && opt.auth !== false) headers["Authorization"] = "Bearer " + token;
-  let res;
-  try { res = await fetch(API_BASE + path, {method: opt.method || "GET", headers, body: opt.body ? JSON.stringify(opt.body) : undefined}); }
-  catch(e){ throw new Error("Can't reach the server. Make sure it is running."); }
-  let data = null; try { data = await res.json(); } catch(e){}
-  if (!res.ok){
-    if (res.status === 401 && token && opt.auth !== false) logout(true);
-    throw new Error(errText(data, res.status));
-  }
-  return data;
-}
-
-// ---------------------------------------------------------------- session
-function setSession(t, user){
-  token = t; me = user; lsSet("fm_token", t);
-  cart = {}; try { cart = JSON.parse(lsGet("fm_cart_" + user.id) || "{}"); } catch(e){}
-  enterApp();
-}
-function logout(expired){
-  if (token && !expired) api("/auth/logout", {method: "POST"}).catch(() => {});
-  token = null; me = null; lsSet("fm_token", null);
-  if (es){ es.close(); es = null; } lastV = null;
-  products = []; orders = []; myProducts = []; roadInfo = {}; lastOrigin = null; cart = {};
-  showGuest();
-  if (expired) toast("Please log in again.");
-}
-// Guests (not logged in) see the shop first. Log in / Register sit at the side.
-function showGuest(){
-  $("farmer").classList.add("hidden"); $("customer").classList.remove("hidden");
-  $("userChip").classList.add("hidden"); $("guestChip").classList.remove("hidden");
-  $("chatBtn").classList.add("hidden"); $("chatBox").classList.remove("open");
-  $("guestNote").classList.remove("hidden");
-  $("nav").innerHTML = ""; setTab("shop");
-  closeAuth(); resetAuthForms();
-  startLive(); renderProducts(); loadProducts(); loadAbout();
-  if (!gpsDenied) getGps(true);
-}
-function resetAuthForms(){
-  $("tabLogin").click(); $("loginForm").reset(); $("regForm").reset(); farmGps = null; setRole("customer");
-  $("lErr").textContent = ""; $("rErr").textContent = "";
-  $("rLocStatus").textContent = "Needed so nearby customers can find you. Only the distance is shown to them, never your exact spot.";
-}
-function openAuth(tab){
-  $("auth").classList.add("open"); $("auth").setAttribute("aria-hidden", "false"); $("authOverlay").classList.remove("hidden");
-  (tab === "register" ? $("tabReg") : $("tabLogin")).click();
-  setTimeout(() => { const f = tab === "register" ? $("rName") : $("lPhone"); if (f) f.focus(); }, 250);
-}
-function closeAuth(){
-  $("auth").classList.remove("open"); $("auth").setAttribute("aria-hidden", "true"); $("authOverlay").classList.add("hidden");
-}
-$("guestLogin").onclick = () => openAuth("login"); $("guestReg").onclick = () => openAuth("register");
-$("authClose").onclick = closeAuth; $("authOverlay").onclick = closeAuth;
-$("guestNoteLogin").onclick = e => { e.preventDefault(); openAuth("login"); };
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeAuth(); });
-
-async function boot(){
-  try { meta = await api("/meta", {auth: false}); } catch(e){ meta = {categories: ["Vegetables","Fruits","Dairy","Grains","Pulses","Spices","Eggs & Meat","Honey & Oils","Flowers","Other"], units: ["kg","dozen","litre","piece","bunch"]}; }
-  Object.assign(EMOJI, meta.emojis || {});   // categories can bring their own emoji
-  fillSelect($("pCat"), meta.categories);
-  $("cat").innerHTML = '<option value="">All categories</option>' + meta.categories.map(c => `<option>${esc(c)}</option>`).join("");
-  $("unitList").innerHTML = meta.units.map(u => `<option value="${esc(u)}">`).join("");
-  if (token){
-    try { const r = await api("/me"); me = r.user; try { cart = JSON.parse(lsGet("fm_cart_" + me.id) || "{}"); } catch(e){} enterApp(); return; }
-    catch(e){ token = null; lsSet("fm_token", null); }
-  }
-  showGuest();
-}
-function fillSelect(sel, list){ sel.innerHTML = list.map(c => `<option>${esc(c)}</option>`).join(""); }
-
-function enterApp(){
-  closeAuth(); $("guestChip").classList.add("hidden"); $("guestNote").classList.add("hidden");
-  $("userChip").classList.remove("hidden"); $("chatBtn").classList.remove("hidden");
-  $("whoami").textContent = (me.role === "farmer" ? "🧑‍🌾 " : "🛒 ") + me.name;
-  const isF = me.role === "farmer";
-  $("farmer").classList.toggle("hidden", !isF); $("customer").classList.toggle("hidden", isF);
-  buildNav(); startLive();
-  const requested = location.hash.replace(/^#\//, "");
-  if (isF){ setTab(["fprod","forders","ffeedback","profile"].includes(requested) ? requested : "fprod"); loadMyProducts(); loadOrders(); schedulePriceRef(); }
-  else {
-    $("oAddr").value = me.address || ""; $("oPin").value = me.pincode || "";
-    setTab(["shop","cart","corders","about","profile"].includes(requested) ? requested : "shop"); loadProducts(); loadOrders(); renderCart(); loadAbout();
-    if (!gpsDenied) getGps(true);
-  }
-}
-function buildNav(){
-  const items = me.role === "farmer" ? [["fprod","My products"],["forders","Orders"],["ffeedback","Feedback & help"],["profile","My details"]] : [["shop","Shop"],["cart","Cart"],["corders","My orders"],["about","About"],["profile","My details"]];
-  $("nav").innerHTML = items.map(([k, t]) => `<button data-tab="${k}" id="nav-${k}">${t}<span class="badge hidden" id="bd-${k}"></span></button>`).join("");
-}
-$("nav").addEventListener("click", e => { const b = e.target.closest("button[data-tab]"); if (b) setTab(b.dataset.tab); });
-function setTab(name, updateUrl = true){
-  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("hidden", t.id !== "tab-" + name));
-  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
-  if (name === "cart") renderCart();
-  if (name === "about") loadAbout();
-  if (name === "ffeedback") loadFarmerFeedback();
-  if (name === "profile") loadProfile();
-  if (updateUrl && location.hash !== "#/" + name) history.pushState({page:name}, "", "#/" + name);
-}
-window.addEventListener("popstate", () => { let name = location.hash.replace(/^#\//, "") || (me?.role === "farmer" ? "fprod" : "shop"); if (name === "detail" && !selectedProduct) name = "shop"; if ($("tab-" + name)) setTab(name, false); });
-$("aboutLink").onclick = e => { e.preventDefault(); setTab("about"); window.scrollTo(0,0); };
-$("homeAboutMore").onclick = () => { setTab("about"); window.scrollTo(0,0); };
-function setBadge(tab, n){ const b = $("bd-" + tab); if (!b) return; b.textContent = n; b.classList.toggle("hidden", !n); }
-$("logoutBtn").onclick = () => logout(false);
-
-// ---------------------------------------------------------------- login / register
-let regRole = "customer", farmGps = null;
-$("tabLogin").onclick = () => { $("tabLogin").classList.add("on"); $("tabReg").classList.remove("on"); $("loginForm").classList.remove("hidden"); $("regForm").classList.add("hidden"); };
-$("tabReg").onclick = () => { $("tabReg").classList.add("on"); $("tabLogin").classList.remove("on"); $("regForm").classList.remove("hidden"); $("loginForm").classList.add("hidden"); };
-function setRole(r){
-  regRole = r;
-  $("roleCustomer").classList.toggle("on", r === "customer"); $("roleFarmer").classList.toggle("on", r === "farmer");
-  $("farmBlock").classList.toggle("hidden", r !== "farmer");
-  $("farmBlock").style.display = r === "farmer" ? "grid" : "none";
-  $("rAddrLbl").textContent = r === "farmer" ? "Farm address (optional)" : "Delivery address (you can change it at checkout)";
-}
-$("roleCustomer").onclick = () => setRole("customer"); $("roleFarmer").onclick = () => setRole("farmer"); setRole("customer");
-
-$("loginForm").onsubmit = async e => {
-  e.preventDefault(); $("lErr").textContent = "";
-  try { const r = await api("/auth/login", {method: "POST", auth: false, body: {phone: $("lPhone").value, password: $("lPass").value}}); $("lPass").value = ""; setSession(r.token, r.user); }
-  catch(err){ $("lErr").textContent = err.message; }
-};
-$("rLocBtn").onclick = () => {
-  if (!navigator.geolocation){ $("rLocStatus").textContent = "Your browser cannot share location."; return; }
-  $("rLocStatus").textContent = "Locating...";
-  navigator.geolocation.getCurrentPosition(
-    p => { farmGps = {lat: p.coords.latitude, lng: p.coords.longitude}; $("rLocStatus").textContent = "✓ Farm location captured."; },
-    err => { $("rLocStatus").textContent = "Could not get your location (" + err.message + "). Allow location access and try again."; },
-    {timeout: 10000, enableHighAccuracy: true});
-};
-$("regForm").onsubmit = async e => {
-  e.preventDefault(); $("rErr").textContent = "";
-  const body = {role: regRole, name: $("rName").value.trim(), phone: $("rPhone").value, password: $("rPass").value,
-                pincode: $("rPin").value.trim(), address: $("rAddr").value.trim()};
-  if (regRole === "farmer"){
-    body.farm_name = $("rFarm").value.trim(); body.area = $("rArea").value.trim();
-    if (farmGps){ body.lat = farmGps.lat; body.lng = farmGps.lng; }
-  }
-  try { const r = await api("/auth/register", {method: "POST", auth: false, body}); $("rPass").value = ""; setSession(r.token, r.user); }
-  catch(err){ $("rErr").textContent = err.message; }
-};
-
-// ---------------------------------------------------------------- location (customer)
-function getGps(quiet){
-  return new Promise(resolve => {
-    if (!navigator.geolocation){ resolve(false); return; }
-    navigator.geolocation.getCurrentPosition(
-      p => { gps = {lat: p.coords.latitude, lng: p.coords.longitude}; gpsDenied = false; loadProducts(); resolve(true); },
-      err => { gpsDenied = true; if (!quiet) toast("Location is blocked. Type your pincode instead."); loadProducts(); resolve(false); },
-      {timeout: 10000, maximumAge: 60000});
-  });
-}
-$("gpsBtn").onclick = () => { $("pinBox").value = ""; getGps(false); };
-
-// ---------------------------------------------------------------- shop
-const reloadProducts = debounce(() => loadProducts(), 300);
-$("q").oninput = reloadProducts; $("cat").onchange = () => loadProducts();
-$("pinBox").oninput = () => { $("pinBox").value = $("pinBox").value.replace(/\D/g, ""); if ($("pinBox").value.length === 6 || $("pinBox").value.length === 0) loadProducts(); };
-
-async function loadProducts(){
-  if (me && me.role !== "customer") return;   // guests and customers see the shop
-  const p = new URLSearchParams();
-  if ($("q").value.trim()) p.set("q", $("q").value.trim());
-  if ($("cat").value) p.set("category", $("cat").value);
-  const pin = $("pinBox").value.trim();
-  if (pin.length === 6) p.set("pincode", pin); else if (gps){ p.set("lat", gps.lat); p.set("lng", gps.lng); }
-  try {
-    const r = await api("/products?" + p.toString());
-    products = r.products; lastOrigin = r.origin;
-    renderShopStatus(r); loadRoads(r.origin); renderProducts();
-  } catch(e){ $("shopStatus").className = "status warn"; $("shopStatus").textContent = e.message; }
-}
-async function loadRoads(origin){
-  if (!origin) { roadInfo = {}; return; }
-  try {
-    const r = await api(`/nearby?lat=${origin.lat}&lng=${origin.lng}&radius_km=0&limit=50`);
-    roadInfo = {}; r.farms.forEach(f => { roadInfo[f.id] = f; }); renderProducts();
-  } catch(e){ /* road times are optional */ }
-}
-function renderShopStatus(r){
-  const el = $("shopStatus"); let msg, warn = false;
-  const o = r.origin;
-  if (o && o.source === "gps") msg = "Nearest first, measured from your location.";
-  else if (o && o.source === "pincode") msg = `Nearest first, measured from pincode ${esc($("pinBox").value)}.`;
-  else if (o && o.source === "profile" && me){ msg = `Nearest first, measured from your pincode ${esc(me.pincode)}. Allow location for a more exact result.`; }
-  else if (r.pincode_unresolved){ msg = `Pincode ${esc(r.pincode_unresolved)} is not on our map yet, so farms with the most similar pincode come first.`; warn = true; }
-  else { msg = "Allow location access or type your pincode to see the nearest products first."; warn = true; }
-  el.className = "status" + (warn ? " warn" : "");
-  el.innerHTML = `${msg} <strong>${r.count}</strong> product${r.count === 1 ? "" : "s"}.`;
-}
-function renderProducts(){
-  const box = $("products");
-  if (!products.length){
-    const filtered = $("q").value.trim() || $("cat").value || $("pinBox").value.trim();
-    box.innerHTML = `<div class="panel muted" style="grid-column:1/-1;text-align:center">${filtered ? "No products match your search." : "No products yet. They appear here the moment a farmer lists them."}</div>`;
-    return;
-  }
-  box.innerHTML = products.map(p => {
-    const inCart = cart[p.id] ? cart[p.id].qty : 0, road = roadInfo[p.farm_id];
-    const dist = p.distance_km != null
-      ? `📍 ${p.distance_km < 1 ? "under 1" : p.distance_km} km away${road ? ` · ~${road.eta_min >= 60 ? Math.floor(road.eta_min / 60) + " h " + (road.eta_min % 60) + " min" : road.eta_min + " min"} by road${road.routing === "osrm" ? "" : " (est.)"}` : ""}`
-      : (p.pincode_match >= 6 ? "📍 Same pincode" : p.pincode_match >= 3 ? "📍 Nearby pincode" : "");
-    return `<div class="card" data-product="${p.id}" tabindex="0" role="link" aria-label="View ${esc(p.name)}">
-      ${p.image ? `<img class="photo" loading="lazy" src="${esc(API_BASE + "/" + p.image)}" alt="${esc(p.name)}">` : `<div class="noimg">${EMOJI[p.category] || "🧺"}</div>`}
-      <h3>${esc(p.name)}</h3>
-      <div class="farm">🧑‍🌾 ${esc(p.farm)}${p.area ? " · " + esc(p.area) : ""}</div>
-      ${dist ? `<div class="farm">${dist}</div>` : ""}
-      <div>${p.organic ? '<span class="tag">Organic</span>' : ""}<span class="tag">${esc(p.category)}</span></div>
-      ${p.description ? `<div class="farm">${esc(p.description)}</div>` : ""}
-      <div class="farm">${p.rating_count ? `★ ${esc(p.rating)} · ${p.rating_count} verified purchase${p.rating_count === 1 ? "" : "s"}` : "No customer ratings yet"}</div>
-      <div class="price">${money(p.price)} / ${esc(p.unit)} <span class="muted" style="font-weight:400">· ${p.qty} left</span></div>
-      <div class="qty"><button data-act="dec" data-id="${p.id}" aria-label="Remove one">−</button><strong>${inCart}</strong><button data-act="inc" data-id="${p.id}" aria-label="Add one">+</button></div>
-    </div>`;
-  }).join("");
-}
-$("products").addEventListener("click", e => {
-  const b = e.target.closest("button[data-act]"); if (!b) return;
-  const p = products.find(x => x.id === +b.dataset.id); if (!p) return;
-  if (!me){ toast("Please log in or register as a customer to order."); openAuth("login"); return; }
-  if (me.role !== "customer") return;
-  const cur = cart[p.id] ? cart[p.id].qty : 0, next = b.dataset.act === "inc" ? cur + 1 : cur - 1;
-  if (next > p.qty){ toast(`Only ${p.qty} ${p.unit} available.`); return; }
-  if (next <= 0) delete cart[p.id];
-  else cart[p.id] = {id: p.id, qty: next, name: p.name, price: p.price, unit: p.unit, farm: p.farm, image: p.image, max: p.qty};
-  saveCart(); renderProducts(); renderCart();
-});
-$("products").addEventListener("click", e => { if (e.target.closest("button")) return; const card=e.target.closest("[data-product]"); if(card) openProduct(+card.dataset.product); });
-$("products").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-product]")){ e.preventDefault(); openProduct(+e.target.dataset.product); } });
-$("relatedProducts").addEventListener("click", e => { const card=e.target.closest("[data-product]"); if(card) openProduct(+card.dataset.product); });
-$("detailBack").onclick = () => setTab("shop");
-function openProduct(id){
-  selectedProduct = products.find(p => p.id === id); if (!selectedProduct) return;
-  const p=selectedProduct;
-  $("productDetail").innerHTML = `<div class="cols"><div>${p.image ? `<img class="photo" style="height:340px" src="${esc(API_BASE+"/"+p.image)}" alt="${esc(p.name)}">` : `<div class="noimg" style="height:340px">${EMOJI[p.category]||"🧺"}</div>`}</div><div><p class="muted">${esc(p.category)} · ${esc(p.farm)}</p><h1>${esc(p.name)}</h1><p>${esc(p.description||"Fresh produce listed by its farmer.")}</p><p class="farm">${p.rating_count ? `★ ${esc(p.rating)} from ${p.rating_count} verified purchase${p.rating_count===1?"":"s"}` : "No customer ratings yet"}</p><p class="price">${money(p.price)} / ${esc(p.unit)} · ${p.qty} available</p><button class="btn" data-act="inc" data-id="${p.id}">Add to cart</button></div></div>`;
-  $("relatedProducts").innerHTML=products.filter(x=>x.id!==p.id).slice(0,4).map(x=>`<article class="card" data-product="${x.id}"><h3>${esc(x.name)}</h3><p>${esc(x.farm)}</p><strong>${money(x.price)} / ${esc(x.unit)}</strong><p class="muted">${esc(x.description||"")}</p></article>`).join("")||'<p class="muted">No other products are listed yet.</p>';
-  setTab("detail"); window.scrollTo(0,0);
-}
-$("productDetail").addEventListener("click", e=>{const b=e.target.closest("button[data-act=inc]"); if(!b)return; const p=selectedProduct;if(!me){openAuth("login");return;}if(me.role!=="customer")return;const old=cart[p.id]?.qty||0;if(old+1>p.qty){toast(`Only ${p.qty} ${p.unit} available.`);return;}cart[p.id]={id:p.id,qty:old+1,name:p.name,price:p.price,unit:p.unit,farm:p.farm,image:p.image,max:p.qty};saveCart();renderCart();toast("Added to your cart.");});
-
-// ---------------------------------------------------------------- cart and checkout
-function saveCart(){ if (me) lsSet("fm_cart_" + me.id, JSON.stringify(cart)); }
-function cartTotal(){ return Object.values(cart).reduce((s, i) => s + i.price * i.qty, 0); }
-function renderCart(){
-  const items = Object.values(cart), n = items.reduce((s, i) => s + i.qty, 0);
-  setBadge("cart", n);
-  $("cartItems").innerHTML = items.length ? items.map(i => `
-    <div class="row"><span>${esc(i.name)} <span class="muted">· ${esc(i.farm)}</span><br><span class="muted">${money(i.price)} / ${esc(i.unit)}</span></span>
-    <span class="qty" style="margin:0;padding:0"><button data-act="dec" data-id="${i.id}">−</button><strong>${i.qty}</strong><button data-act="inc" data-id="${i.id}">+</button>
-    <strong style="min-width:70px;text-align:right">${money(i.price * i.qty)}</strong><button data-act="rm" data-id="${i.id}" aria-label="Remove" style="border:0;color:var(--warn)">✕</button></span></div>`).join("")
-    : '<div class="muted" style="padding:14px 0">Your cart is empty.</div>';
-  $("cartTotal").textContent = money(cartTotal()); $("placeBtn").disabled = !items.length;
-}
-$("cartItems").addEventListener("click", e => {
-  const b = e.target.closest("button[data-act]"); if (!b) return;
-  const i = cart[+b.dataset.id]; if (!i) return;
-  if (b.dataset.act === "rm") delete cart[i.id];
-  else if (b.dataset.act === "inc"){ if (i.qty + 1 > i.max){ toast(`Only ${i.max} ${i.unit} available.`); return; } i.qty += 1; }
-  else { i.qty -= 1; if (i.qty <= 0) delete cart[i.id]; }
-  saveCart(); renderCart(); renderProducts();
-});
-$("oPin").oninput = () => { $("oPin").value = $("oPin").value.replace(/\D/g, ""); };
-$("orderForm").onsubmit = async e => {
-  e.preventDefault(); $("oErr").textContent = ""; $("placeBtn").disabled = true;
-  try {
-    const r = await api("/orders", {method: "POST", body: {
-      items: Object.values(cart).map(i => ({product_id: i.id, qty: i.qty})),
-      address: $("oAddr").value.trim(), pincode: $("oPin").value.trim(), note: $("oNote").value.trim()}});
-    cart = {}; saveCart(); renderCart(); $("oNote").value = "";
-    await loadOrders(); loadProducts(); setTab("corders"); showBills(r.orders, true);
-  } catch(err){ $("oErr").textContent = err.message; renderCart(); }
-};
-
-// ---------------------------------------------------------------- orders (both roles)
-const reloadOrders = debounce(() => loadOrders(), 300);
-async function loadOrders(){
-  if (!me) return;
-  try { orders = (await api("/orders")).orders; } catch(e){ return; }
-  if (me.role === "customer"){
-    try { purchaseFeedback = (await api("/feedback/mine")).feedback; } catch(e) { purchaseFeedback = []; }
-    renderCustomerOrders();
-    setBadge("corders", orders.filter(o => ["placed","accepted","out_for_delivery"].includes(o.status)).length);
-  } else {
-    renderFarmerOrders();
-    setBadge("forders", orders.filter(o => o.status === "placed").length);
-  }
-}
-let purchaseFeedback = [];
-function itemsLine(o){ return o.items.map(i => `${esc(i.name)} × ${i.qty} ${esc(i.unit)}`).join(", "); }
-function orderHead(o, who){
-  return `<div class="top"><div><strong>${esc(o.bill_no)}</strong> <span class="muted">· ${when(o.created_at)}</span><br>${who}</div>
-    <span class="st ${o.status}">${STATUS[o.status]}</span></div>
-    <div style="margin-top:6px">${itemsLine(o)}</div>
-    <div style="margin-top:4px"><strong>${money(o.total)}</strong> <span class="muted">· pay on delivery</span></div>`;
-}
-function renderCustomerOrders(){
-  $("cOrders").innerHTML = orders.length ? orders.map(o => {
-    let extra = "";
-    if (o.status === "out_for_delivery" && o.otp) extra = `<div class="otpbox">Give this OTP to the farmer <strong>only when you have received your order</strong>
-      <div class="otpnum">${esc(o.otp)}</div><button class="btn ghost small" data-act="newotp" data-id="${o.id}">Get a new OTP</button></div>`;
-    if (o.status === "delivered") { const f=purchaseFeedback.find(x=>x.order_id===o.id); extra = `<div class="muted" style="margin-top:6px">✓ Delivered ${when(o.delivered_at)} and closed with your OTP.</div>` + (f ? `<div class="panel"><strong>Your rating: ${f.rating}/5</strong><p>${esc(f.comment)}</p>${f.admin_reply?`<div class="status">Market team: ${esc(f.admin_reply)}</div>`:""}</div>` : `<form class="panel feedback-form" data-order="${o.id}"><label>Rate this purchase</label><select name="rating" required><option value="">Choose 1–5</option><option value="5">5 · Excellent</option><option value="4">4 · Good</option><option value="3">3 · Okay</option><option value="2">2 · Poor</option><option value="1">1 · Very poor</option></select><label for="fb-${o.id}">What should we know?</label><textarea id="fb-${o.id}" name="comment" maxlength="1000" rows="2" placeholder="Your purchase feedback (optional)"></textarea><button class="btn small" type="submit">Send purchase feedback</button></form>`); }
-    const can = ["placed","accepted"].includes(o.status);
-    return `<div class="order">${orderHead(o, `🧑‍🌾 ${esc(o.farmer.name)}${o.farmer.area ? " · " + esc(o.farmer.area) : ""} · ☎ ${esc(o.farmer.phone)}`)}${extra}
-      <div class="actions"><button class="btn ghost small" data-act="bill" data-id="${o.id}">View bill</button>${can ? `<button class="btn danger small" data-act="cancel" data-id="${o.id}">Cancel order</button>` : ""}</div></div>`;
-  }).join("") : '<div class="panel muted">You have not placed any orders yet.</div>';
-}
-$("cOrders").addEventListener("submit", async e=>{const form=e.target.closest(".feedback-form");if(!form)return;e.preventDefault();const fd=new FormData(form);try{await api(`/orders/${form.dataset.order}/feedback`,{method:"POST",body:{rating:Number(fd.get("rating")),comment:fd.get("comment")||""}});toast("Thanks. Your purchase feedback was sent.");await loadOrders();}catch(err){toast(err.message);}});
-async function loadAbout(){try{const r=await api("/about",{auth:false});salesSummary=r.sold;const count=Number(r.sold.orders).toLocaleString("en-IN");$("soldCount").textContent=count;$("homeSoldCount").textContent=count;$("aboutOrders").textContent=r.statement;$("homeSalesNote").textContent=r.statement;}catch(e){$("soldCount").textContent="—";$("homeSoldCount").textContent="—";}}
-async function loadFarmerFeedback(){try{const r=await api("/farmer/feedback");$("farmerFeedback").innerHTML=r.feedback.length?r.feedback.map(f=>`<article class="panel"><strong>★ ${f.rating}/5 · ${esc(f.customer_name)} · ${when(f.created_at)}</strong><p>${esc(f.comment||"No written comment.")}</p>${f.admin_reply?`<div class="status">Market team response: ${esc(f.admin_reply)} · ${when(f.replied_at)}</div>`:'<p class="muted">The market team has not replied yet.</p>'}</article>`).join(""):'<p class="panel muted">No verified purchase feedback yet.</p>';$("farmerComplaints").innerHTML=r.complaints.length?r.complaints.map(c=>`<article class="panel"><strong>${esc(c.subject)} · ${when(c.created_at)}</strong><p>${esc(c.message)}</p>${c.admin_reply?`<div class="status">Market team response: ${esc(c.admin_reply)} · ${when(c.replied_at)}</div>`:'<p class="muted">Awaiting response.</p>'}</article>`).join(""):'<p class="panel muted">No complaints submitted.</p>';}catch(e){$("farmerFeedback").textContent=e.message;}}
-$("complaintForm").onsubmit=async e=>{e.preventDefault();$("complaintErr").textContent="";try{await api("/farmer/complaints",{method:"POST",body:{subject:$("complaintSubject").value.trim(),message:$("complaintMessage").value.trim()}});$("complaintForm").reset();toast("Complaint sent to the market team.");loadFarmerFeedback();}catch(err){$("complaintErr").textContent=err.message;}};
-function loadProfile(){if(!me)return;$("profileName").value=me.name||"";$("profileFarm").value=me.farm_name||"";$("profileArea").value=me.area||"";$("profileAddress").value=me.address||"";$("profilePin").value=me.pincode||"";$("profileFarmBlock").classList.toggle("hidden",me.role!=="farmer");$("profileFarmBlock").style.display=me.role==="farmer"?"block":"none";}
-$("profileForm").onsubmit=async e=>{e.preventDefault();$("profileErr").textContent="";const body={name:$("profileName").value.trim(),address:$("profileAddress").value.trim(),pincode:$("profilePin").value.trim()};if(me?.role==="farmer"){body.farm_name=$("profileFarm").value.trim();body.area=$("profileArea").value.trim();}try{const r=await api("/me",{method:"PATCH",body});me=r.user;$("whoami").textContent=(me.role==="farmer"?"🧑‍🌾 ":"🛒 ")+me.name;toast("Your details are saved.");}catch(err){$("profileErr").textContent=err.message;}};
-function renderFarmerOrders(){
-  const active = document.activeElement, focusId = active && active.id && active.id.startsWith("otp-") ? active.id : null;
-  $("fOrders").innerHTML = orders.length ? orders.map(o => {
-    let act = "";
-    if (o.status === "placed") act = `<button class="btn small" data-act="accept" data-id="${o.id}">Accept order</button>`;
-    if (o.status === "accepted") act = `<button class="btn small" data-act="dispatch" data-id="${o.id}">Out for delivery</button>`;
-    let extra = "";
-    if (o.status === "out_for_delivery"){
-      const left = o.otp_attempts_left;
-      extra = `<div class="otpbox"><div>Ask the customer for the OTP when you hand over the order.</div>
-        <div class="actions" style="justify-content:center"><input class="otpin" id="otp-${o.id}" inputmode="numeric" maxlength="6" placeholder="------" autocomplete="off" value="${esc(otpDraft[o.id] || "")}">
-        <button class="btn small" data-act="complete" data-id="${o.id}" ${left === 0 ? "disabled" : ""}>Complete delivery</button></div>
-        <div class="muted">${left === 0 ? "No tries left. The customer must request a new OTP." : left + " tries left"}</div></div>`;
-    }
-    if (o.status === "delivered") extra = `<div class="muted" style="margin-top:6px">✓ Deal closed ${when(o.delivered_at)}.</div>`;
-    const can = ["placed","accepted","out_for_delivery"].includes(o.status);
-    return `<div class="order">${orderHead(o, `🛒 ${esc(o.customer.name)} · ☎ ${esc(o.customer.phone)}<br>📍 ${esc(o.address)}, ${esc(o.pincode)}${o.note ? `<br>📝 ${esc(o.note)}` : ""}`)}${extra}
-      <div class="actions">${act}<button class="btn ghost small" data-act="bill" data-id="${o.id}">View bill</button>${can ? `<button class="btn danger small" data-act="cancel" data-id="${o.id}">Cancel</button>` : ""}</div></div>`;
-  }).join("") : '<div class="panel muted">No orders yet. They appear here as soon as a customer orders.</div>';
-  if (focusId && $(focusId)) { const el = $(focusId); el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
-}
-$("fOrders").addEventListener("input", e => { if (e.target.id && e.target.id.startsWith("otp-")){ e.target.value = e.target.value.replace(/\D/g, ""); otpDraft[+e.target.id.slice(4)] = e.target.value; } });
-async function orderAction(e){
-  const b = e.target.closest("button[data-act]"); if (!b) return;
-  const id = +b.dataset.id, act = b.dataset.act, o = orders.find(x => x.id === id);
-  if (act === "bill"){ if (o) showBills([o], false); return; }
-  if (act === "cancel" && !confirm("Cancel this order?")) return;
-  const body = act === "complete" ? {otp: ($("otp-" + id) || {}).value || ""} : undefined;
-  const path = {accept:"accept", dispatch:"dispatch", complete:"complete", cancel:"cancel", newotp:"new-otp"}[act];
-  b.disabled = true;
-  try {
-    await api(`/orders/${id}/${path}`, {method: "POST", body});
-    if (act === "complete"){ delete otpDraft[id]; toast("Deal closed. Final bill is ready."); }
-    if (act === "dispatch") toast("The customer can now see the OTP.");
-    await loadOrders(); if (me.role === "customer") loadProducts(); else loadMyProducts();
-  } catch(err){ toast(err.message); b.disabled = false; loadOrders(); }
-}
-$("cOrders").addEventListener("click", orderAction); $("fOrders").addEventListener("click", orderAction);
-
-// ---------------------------------------------------------------- bill
-function billHTML(o){
-  const stamp = o.status === "delivered" ? "delivered" : o.status === "cancelled" ? "cancelled" : "open";
-  const stampText = o.status === "delivered" ? "DELIVERED" : o.status === "cancelled" ? "CANCELLED" : "PAY ON DELIVERY";
-  return `<div class="bill"><span class="stamp ${stamp}">${stampText}</span>
-    <h2>Kisan.co</h2><div class="muted">Bill / Receipt · ${esc(o.bill_no)} · ${when(o.created_at)}</div>
-    <div class="cols" style="margin-top:12px">
-      <div><strong>Sold by</strong><br>${esc(o.farmer.name)}${o.farmer.area ? "<br>" + esc(o.farmer.area) : ""}<br>☎ ${esc(o.farmer.phone)}</div>
-      <div><strong>Billed to</strong><br>${esc(o.customer.name)}<br>☎ ${esc(o.customer.phone)}<br>${esc(o.address)}, ${esc(o.pincode)}</div>
-    </div>
-    <table><thead><tr><th>Item</th><th class="n">Rate</th><th class="n">Qty</th><th class="n">Amount</th></tr></thead><tbody>
-      ${o.items.map(i => `<tr><td>${esc(i.name)}</td><td class="n">${money(i.price)} / ${esc(i.unit)}</td><td class="n">${i.qty} ${esc(i.unit)}</td><td class="n">${money(i.line_total)}</td></tr>`).join("")}
-      <tr class="tot"><td colspan="3">Total to pay</td><td class="n">${money(o.total)}</td></tr></tbody></table>
-    <div class="muted">${o.status === "delivered" ? `Delivered on ${when(o.delivered_at)}. The deal was closed with the customer's OTP.` : o.status === "cancelled" ? "This order was cancelled." : "Pay the farmer directly when you receive your order (cash or UPI). The deal closes when the farmer enters your delivery OTP."}</div>
-  </div>`;
-}
-function showBills(list, justPlaced){
-  const grand = list.reduce((s, o) => s + o.total, 0);
-  $("billModal").innerHTML = (justPlaced ? `<div class="bill noprint" style="background:#e8f5e9"><strong>✓ Order placed.</strong> Here ${list.length > 1 ? "are your bills, one per farmer" : "is your bill"}. ${list.length > 1 ? `Total across farmers: <strong>${money(grand)}</strong>.` : ""} The farmer will accept it, and you will get a delivery OTP when it is on its way.</div>` : "")
-    + list.map(billHTML).join("")
-    + `<div class="bill noprint" style="text-align:center"><button class="btn" id="printBill">🖨 Print</button> <button class="btn ghost" id="closeBill">Close</button></div>`;
-  $("billModal").classList.remove("hidden");
-  $("printBill").onclick = () => window.print(); $("closeBill").onclick = () => $("billModal").classList.add("hidden");
-}
-$("billModal").addEventListener("click", e => { if (e.target === $("billModal")) $("billModal").classList.add("hidden"); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") $("billModal").classList.add("hidden"); });
-
-// ---------------------------------------------------------------- farmer: products
-let newImg = "";
-function readImage(file){
-  return new Promise((resolve, reject) => {
-    if (!file || !file.type.startsWith("image/")){ reject(new Error("Please choose an image file.")); return; }
-    const rd = new FileReader();
-    rd.onerror = () => reject(new Error("Could not read the file."));
-    rd.onload = () => {
-      const img = new Image();
-      img.onerror = () => reject(new Error("This image format is not supported."));
-      img.onload = () => {
-        const s = Math.min(1, 800 / Math.max(img.width, img.height)), c = document.createElement("canvas");
-        c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
-        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-        resolve(c.toDataURL("image/jpeg", 0.82));
-      };
-      img.src = rd.result;
-    };
-    rd.readAsDataURL(file);
-  });
-}
-$("pImg").onchange = async e => {
-  const f = e.target.files[0];
-  if (!f){ newImg = ""; $("pPrev").classList.add("hidden"); return; }
-  try { newImg = await readImage(f); $("pPrev").src = newImg; $("pPrev").classList.remove("hidden"); }
-  catch(err){ $("pErr").textContent = err.message; e.target.value = ""; newImg = ""; }
-};
-$("addForm").onsubmit = async e => {
-  e.preventDefault(); $("pErr").textContent = ""; $("addBtn").disabled = true;
-  const body = {name: $("pName").value.trim(), category: $("pCat").value, price: parseFloat($("pPrice").value), unit: $("pUnit").value.trim(),
-                qty: parseFloat($("pQty").value), organic: $("pOrg").checked, description: $("pDesc").value.trim()};
-  if (isNaN(body.price)) { $("pErr").textContent = "Enter your price."; $("addBtn").disabled = false; return; }
-  if (isNaN(body.qty)) { $("pErr").textContent = "Enter the quantity available."; $("addBtn").disabled = false; return; }
-  if (newImg) body.image_data = newImg;
-  try {
-    await api("/products", {method: "POST", body});
-    $("addForm").reset(); $("pUnit").value = "kg"; newImg = ""; $("pPrev").classList.add("hidden"); schedulePriceRef();
-    toast("Product added. Customers can see it now."); loadMyProducts();
-  } catch(err){ $("pErr").textContent = err.message; }
-  $("addBtn").disabled = false;
-};
-async function loadMyProducts(){
-  if (!me || me.role !== "farmer") return;
-  try { myProducts = (await api("/my/products")).products; renderMyProducts(); } catch(e){}
-}
-function renderMyProducts(){
-  const act = document.activeElement, focus = act && act.dataset && act.dataset.field ? {id: act.dataset.id, field: act.dataset.field} : null;
-  $("myList").innerHTML = myProducts.length ? myProducts.map(p => {
-    const d = editDraft[p.id] || {}, price = d.price != null ? d.price : p.price, qty = d.qty != null ? d.qty : p.qty;
-    return `<div class="mp">
-      ${p.image ? `<img src="${esc(API_BASE + "/" + p.image)}" alt="">` : `<div class="noimg">${EMOJI[p.category] || "🧺"}</div>`}
-      <div><strong>${esc(p.name)}</strong> <span class="muted">· ${esc(p.category)} · per ${esc(p.unit)}</span>
-        ${p.qty <= 0 ? '<span class="tag amber">Sold out</span>' : ""}${!p.active ? '<span class="tag amber">Hidden</span>' : ""}${p.organic ? '<span class="tag">Organic</span>' : ""}
-        <div class="ctl">
-          <label style="margin:0">₹ <input type="number" min="0.5" step="0.5" value="${esc(price)}" data-id="${p.id}" data-field="price"></label>
-          <label style="margin:0">Qty <input type="number" min="0" step="0.5" value="${esc(qty)}" data-id="${p.id}" data-field="qty"></label>
-          <button class="btn small" data-act="save" data-id="${p.id}">Save</button>
-          <button class="btn ghost small" data-act="photo" data-id="${p.id}">${p.image ? "Change photo" : "Add photo"}</button>
-          ${p.image ? `<button class="btn ghost small" data-act="rmphoto" data-id="${p.id}">Remove photo</button>` : ""}
-          <button class="btn ghost small" data-act="toggle" data-id="${p.id}">${p.active ? "Hide" : "Show"}</button>
-          <button class="btn danger small" data-act="del" data-id="${p.id}">Delete</button>
-        </div></div></div>`;
-  }).join("") : '<div class="muted">You have not listed anything yet. Add your first product above.</div>';
-  if (focus){ const el = document.querySelector(`#myList input[data-id="${focus.id}"][data-field="${focus.field}"]`); if (el){ el.focus(); } }
-}
-$("myList").addEventListener("input", e => {
-  const t = e.target; if (!t.dataset.field) return;
-  (editDraft[t.dataset.id] = editDraft[t.dataset.id] || {})[t.dataset.field] = t.value;
-});
-$("myList").addEventListener("click", async e => {
-  const b = e.target.closest("button[data-act]"); if (!b) return;
-  const id = +b.dataset.id, p = myProducts.find(x => x.id === id); if (!p) return;
-  const patch = async body => { try { await api("/products/" + id, {method: "PATCH", body}); delete editDraft[id]; await loadMyProducts(); toast("Saved."); } catch(err){ toast(err.message); } };
-  if (b.dataset.act === "save"){
-    const d = editDraft[id] || {};
-    const price = parseFloat(d.price != null ? d.price : p.price), qty = parseFloat(d.qty != null ? d.qty : p.qty);
-    if (isNaN(price) || isNaN(qty)){ toast("Enter a valid price and quantity."); return; }
-    patch({price, qty});
-  } else if (b.dataset.act === "toggle") patch({active: !p.active});
-  else if (b.dataset.act === "rmphoto") patch({remove_image: true});
-  else if (b.dataset.act === "photo"){
-    const inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*";
-    inp.onchange = async () => { try { patch({image_data: await readImage(inp.files[0])}); } catch(err){ toast(err.message); } };
-    inp.click();
-  } else if (b.dataset.act === "del"){
-    if (!confirm(`Delete ${p.name}? Orders already placed keep their bill.`)) return;
-    try { await api("/products/" + id, {method: "DELETE"}); delete editDraft[id]; await loadMyProducts(); } catch(err){ toast(err.message); }
-  }
-});
-
-// ---------------------------------------------------------------- farmer: price reference (RAG)
-const schedulePriceRef = debounce(() => priceRef(false), 400);
-const scheduleAiRef = debounce(() => priceRef(true), 1500);
-["pName","pUnit","pPrice"].forEach(id => $(id).addEventListener("input", () => { schedulePriceRef(); scheduleAiRef(); }));
-let refSeq = 0;
-async function priceRef(ai){
-  if (!me || me.role !== "farmer") return;
-  const name = $("pName").value.trim(), unit = $("pUnit").value.trim() || "kg", price = parseFloat($("pPrice").value);
-  const box = $("priceRef");
-  if (name.length < 2){ box.innerHTML = '<span class="muted">Type a product name to see the lowest and highest price for similar products.</span>'; return; }
-  const seq = ++refSeq;
-  const q = new URLSearchParams({name, unit}); if (!isNaN(price) && price > 0) q.set("price", price); if (ai) q.set("ai", "true");
-  try {
-    const r = await api("/price-reference?" + q.toString());
-    if (seq !== refSeq) return;   // a newer request has been made since
-    box.innerHTML = renderRef(r, price);
-  } catch(e){ if (!ai) box.innerHTML = `<span class="muted">${esc(e.message)}</span>`; }
-}
-function renderRef(r, price){
-  const h = r.headline, u = esc(r.unit);
-  let top;
-  if (h.basis === "none") top = '<strong>No similar products found yet.</strong>';
-  else {
-    const basis = h.basis === "market" ? `from ${r.market.count} similar listing${r.market.count === 1 ? "" : "s"} by other farmers` : "indicative reference range";
-    top = `<div class="rng"><span>Lowest ${money(h.min)}</span><span>Highest ${money(h.max)}</span></div>
-      ${(!isNaN(price) && h.max > h.min) ? `<div class="bar ${r.position === "within" ? "" : "out"}"><i style="left:calc(${Math.max(0, Math.min(100, (price - h.min) / (h.max - h.min) * 100))}% - 2px)"></i></div>` : '<div style="height:10px"></div>'}
-      <div class="muted">per ${u} · ${basis}${r.market.count ? ` · middle price ${money(r.market.median)}` : ""}</div>`;
-  }
-  const pos = r.position ? `<div style="margin-top:6px"><span class="tag ${r.position === "within" ? "" : "amber"}">Your price is ${r.position === "within" ? "within the range" : r.position + " the range"}</span></div>` : "";
-  const ref = (r.reference && h.basis === "market") ? `<div class="muted">Indicative reference: ${money(r.reference.min)} – ${money(r.reference.max)} per ${u} (rough guide, not live market data)</div>` : (h.basis === "reference" ? '<div class="muted">No other farmer has listed this yet, so this is a rough guide, not live market data.</div>' : "");
-  const sim = r.similar.length ? `<details style="margin-top:6px"><summary class="muted">Similar listings</summary>${r.similar.map(s => `<div class="muted">${esc(s.name)} · ${esc(s.area || "")} · ${money(s.price)} per ${u}</div>`).join("")}</details>` : "";
-  return `${top}${pos}${ref}<div style="margin-top:6px">${esc(r.advice)}${r.mode === "llm" ? ' <span class="muted">(AI explanation)</span>' : ""}</div>${sim}`;
-}
-
-// ---------------------------------------------------------------- live updates
-function dot(on){ $("liveDot").classList.toggle("on", on); }
-function startLive(){
-  if (es) es.close();
-  es = new EventSource(API_BASE + "/events");
-  es.onopen = () => dot(true); es.onerror = () => dot(false);
-  es.onmessage = ev => {
-    let v; try { v = JSON.parse(ev.data); } catch(e){ return; }
-    const prev = lastV; lastV = v;
-    if (!prev) return;
-    if (v.products !== prev.products){
-      if (!me || me.role === "customer") loadProducts(); else { loadMyProducts(); schedulePriceRef(); }
-    }
-    if (v.orders !== prev.orders){ reloadOrders(); loadAbout(); }
-  };
-}
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden) return;
-  if (!me) loadProducts();
-  else { me.role === "customer" ? loadProducts() : loadMyProducts(); loadOrders(); }
-});
-
-// ---------------------------------------------------------------- chat assistant
-const chatLog = $("chatLog");
-function addMsg(text, cls){ const d = document.createElement("div"); d.className = "msg " + cls; d.textContent = text; chatLog.appendChild(d); chatLog.scrollTop = chatLog.scrollHeight; return d; }
-$("chatBtn").onclick = () => { $("chatBox").classList.toggle("open"); if (!chatLog.children.length) addMsg("Hi! Ask me about products, prices, nearby farms, orders or delivery.", "bot"); $("chatInput").focus(); };
-$("chatClose").onclick = () => $("chatBox").classList.remove("open");
-$("chatForm").onsubmit = async e => {
-  e.preventDefault();
-  const text = $("chatInput").value.trim(); if (!text) return;
-  addMsg(text, "user"); $("chatInput").value = ""; $("chatSend").disabled = true;
-  const wait = addMsg("Thinking...", "bot");
-  const loc = gps || lastOrigin;
-  try {
-    const r = await api("/chat", {method: "POST", body: {question: text, lat: loc ? loc.lat : null, lng: loc ? loc.lng : null}});
-    wait.textContent = r.answer;   // textContent: replies can never inject HTML
-  } catch(err){ wait.className = "msg bad"; wait.textContent = err.message; }
-  $("chatSend").disabled = false;
-};
-
-boot();
-</script>
+<script src="config.js"></script>
+<script src="app.js" defer></script>
 </body>
 </html>
-

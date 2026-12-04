@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: harit-api
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    disk:
+      name: harit-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DATA_DIR
+        value: /var/data
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DATABASE
+        value: harit
+      - key: FORCE_HTTPS
+        value: "1"
+      - key: ALLOWED_HOSTS
+        value: harit-api.onrender.com
+      - key: CORS_ORIGINS
+        value: https://harit.vercel.app
+      - key: REQUIRE_CAPTCHA
+        value: "1"
+      - key: TURNSTILE_SITE_KEY
+        sync: false
+      - key: TURNSTILE_SECRET_KEY
+        sync: false
+      - key: ADMIN_SESSION_HOURS
+        value: "2"

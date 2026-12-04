@@ -1,3 +1,13 @@
+const password = document.getElementById("pw");
+const passwordToggle = document.getElementById("pwToggle");
+passwordToggle.addEventListener("click", () => {
+  const visible = password.type === "password";
+  password.type = visible ? "text" : "password";
+  passwordToggle.textContent = visible ? "Hide" : "Show";
+  passwordToggle.setAttribute("aria-label", visible ? "Hide password" : "Show password");
+  passwordToggle.setAttribute("aria-pressed", String(visible));
+});
+
 document.getElementById("f").addEventListener("submit", async e => {
   e.preventDefault();
   const box = document.getElementById("msg");
@@ -12,7 +22,11 @@ document.getElementById("f").addEventListener("submit", async e => {
   } catch (err) {
     box.textContent = err.message;
     box.classList.remove("hidden");
-    document.getElementById("pw").value = "";
+    password.value = "";
+    password.type = "password";
+    passwordToggle.textContent = "Show";
+    passwordToggle.setAttribute("aria-label", "Show password");
+    passwordToggle.setAttribute("aria-pressed", "false");
   }
 });
 

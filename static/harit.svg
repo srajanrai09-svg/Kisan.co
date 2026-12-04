@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+ <circle cx="90" cy="90" r="85" fill="#fff" stroke="#1B4D3E" stroke-width="4"/>
+ <circle cx="90" cy="90" r="68" fill="none" stroke="#1B4D3E" stroke-width="1.5"/>
+ <path id="ring" d="M 31,90 A 59,59 0 1,1 149,90" fill="none"/>
+ <text fill="#1B4D3E" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="2"><textPath href="#ring" startOffset="50%" text-anchor="middle">FRESH · NATURAL · LOCAL</textPath></text>
+ <path d="M90 109V76m0 16c-17 0-25-10-25-25 17 0 25 8 25 25Zm0-12c0-17 10-25 25-25 0 17-8 25-25 25Z" fill="none" stroke="#69A85F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="90" y="137" text-anchor="middle" fill="#1B4D3E" font-family="Arial,sans-serif" font-size="23" font-weight="800" letter-spacing="3">HARIT</text>
+</svg>

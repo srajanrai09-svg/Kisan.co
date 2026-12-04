@@ -44,6 +44,12 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-act]");
   if (b && ACTIONS[b.dataset.act]) ACTIONS[b.dataset.act](b.dataset);
 });
+document.addEventListener("change", e => {
+  const input=e.target.closest("input[type=file][data-preview]");if(!input)return;
+  const file=input.files[0],img=$(input.dataset.preview);if(!file)return;
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>2*1024*1024){input.value="";say("Choose a JPG, PNG or WebP image up to 2 MB.");return;}
+  const rd=new FileReader();rd.onload=()=>{img.src=rd.result;img.classList.remove("hidden");};rd.readAsDataURL(file);
+});
 
 function filterable(inputId, rowsSel) {
   $(inputId).addEventListener("input", e => {
@@ -138,18 +144,21 @@ ACTIONS.cancelorder = d => confirm("Cancel this order and return the stock?") &&
 RENDER.images = async () => {
   const d = await api("/images");
   $("view").innerHTML = `
-    <div class="card"><h2>Home page banner</h2>
-      <img class="hero" src="/img/hero.jpg?t=${Date.now()}" alt="Current banner"><p class="muted">Current size: ${kb(d.hero_bytes)}. JPEG only, up to 1.5 MB.</p>
-      <div class="bar"><input id="heroFile" type="file" accept="image/jpeg"><button class="btn" data-act="hero">Replace banner</button></div></div>
+    <div class="card"><h2>Home page banner slider</h2><p class="muted">Add and remove JPG, PNG or WebP banners up to 2 MB. The home page rotates through these photos every four seconds.</p>
+      <div class="bar"><input id="slideFile" data-preview="slidePreview" type="file" accept="image/jpeg,image/png,image/webp"><button class="btn" data-act="addslide">Add banner photo</button></div><img id="slidePreview" class="hero hidden" alt="Banner preview before saving">
+      <div class="bar">${d.slides.map(s=>`<div><img class="hero" src="/${esc(s.image)}?t=${Date.now()}" alt=""><button class="btn small danger" data-act="delslide" data-id="${s.id}">Delete</button></div>`).join("")||"<p>No custom banner photos yet.</p>"}</div></div>
     <div class="card"><h2>Product photos (${d.products.length})</h2><p class="muted">Total stored: ${kb(d.total_bytes)}. Remove a photo that is inappropriate; the product stays and shows its emoji.</p>
-      <div class="wrap"><table><thead><tr><th></th><th>Product</th><th>Farm</th><th>Size</th><th></th></tr></thead><tbody>` +
+      <div class="wrap"><table><thead><tr><th>Photo</th><th>Product</th><th>Farm</th><th>Size</th><th>Replace</th><th></th></tr></thead><tbody>` +
     d.products.map(p => `<tr><td><img class="thumb" loading="lazy" src="/${esc(p.image)}" alt=""></td><td>${esc(p.name)}</td><td>${esc(p.farm)}</td><td>${kb(p.size)}</td>
-      <td><button class="btn small danger" data-act="delimg" data-id="${p.id}">Remove photo</button></td></tr>`).join("") +
+      <td><input type="file" id="product-${p.id}" data-preview="p-preview-${p.id}" accept="image/jpeg,image/png,image/webp"><img id="p-preview-${p.id}" class="thumb hidden" alt="Preview"></td><td><button class="btn small" data-act="productphoto" data-id="${p.id}">Save photo</button> <button class="btn small danger" data-act="delimg" data-id="${p.id}">Remove</button></td></tr>`).join("") +
     `</tbody></table></div></div>
     <div class="card"><h2>Unused files (${d.orphans.length})</h2><p class="muted">Photos on disk that no product uses (left behind by removed products). Files newer than 10 minutes are skipped.</p>` +
     (d.orphans.length ? `<div class="bar"><button class="btn danger" data-act="cleanup">Delete all unused (${kb(d.orphans.reduce((a, o) => a + o.size, 0))})</button></div>
       <div class="wrap"><table><tbody>` + d.orphans.map(o => `<tr><td><img class="thumb" loading="lazy" src="/uploads/${esc(o.name)}" alt=""></td><td>${esc(o.name)}</td><td>${kb(o.size)}</td>
-      <td><button class="btn small danger" data-act="delorphan" data-name="${esc(o.name)}">Delete</button></td></tr>`).join("") + `</tbody></table></div>` : `<p>Nothing to clean up.</p>`) + `</div>`;
+      <td><button class="btn small danger" data-act="delorphan" data-name="${esc(o.name)}">Delete</button></td></tr>`).join("") + `</tbody></table></div>` : `<p>Nothing to clean up.</p>`) + `</div>`+
+    `<div class="card"><h2>Farmer photos (${d.farmers.length})</h2><p class="muted">Choose a photo to preview it, then save. JPG, PNG or WebP, maximum 2 MB.</p><div class="wrap"><table><thead><tr><th>Photo</th><th>Farmer</th><th>Village</th><th>Upload</th><th></th></tr></thead><tbody>`+
+    d.farmers.map(f=>`<tr><td>${f.photo?`<img class="thumb" src="/${esc(f.photo)}" alt="">`:`No photo`}</td><td>${esc(f.name)}</td><td>${esc(f.area||"")}</td><td><input type="file" id="farmer-${f.id}" data-preview="preview-${f.id}" accept="image/jpeg,image/png,image/webp"><img id="preview-${f.id}" class="thumb hidden" alt="Preview"></td><td><button class="btn small" data-act="farmerphoto" data-id="${f.id}">Save photo</button>${f.photo?` <button class="btn small danger" data-act="farmerremove" data-id="${f.id}">Delete photo</button>`:""}</td></tr>`).join("")+
+    `</tbody></table></div></div>`;
 };
 ACTIONS.delimg = d => confirm("Remove this photo?") && act(() => api(`/images/product/${d.id}`, {method: "DELETE"}), "Photo removed.");
 ACTIONS.delorphan = d => act(() => api(`/images/orphan/${encodeURIComponent(d.name)}`, {method: "DELETE"}), "File deleted.");
@@ -161,6 +170,12 @@ ACTIONS.hero = () => {
   rd.onload = () => act(() => api("/images/hero", {method: "POST", body: {image_data: rd.result}}), "Banner replaced.");
   rd.readAsDataURL(f);
 };
+ACTIONS.addslide = () => uploadImage($("slideFile"),"/images/slides","Banner added.");
+ACTIONS.delslide = d => confirm("Delete this banner photo?")&&act(()=>api(`/images/slides/${d.id}`,{method:"DELETE"}),"Banner deleted.");
+ACTIONS.farmerphoto = d => uploadImage($("farmer-"+d.id),`/images/farmer/${d.id}`,"Farmer photo saved.");
+ACTIONS.productphoto = d => uploadImage($("product-"+d.id),`/images/product/${d.id}`,"Product photo saved.");
+ACTIONS.farmerremove = d => confirm("Delete this farmer photo?")&&act(()=>api(`/images/farmer/${d.id}`,{method:"DELETE"}),"Farmer photo deleted.");
+function uploadImage(input,path,message){const f=input?.files?.[0];if(!f)return say("Choose an image first.");if(!["image/jpeg","image/png","image/webp"].includes(f.type)||f.size>2*1024*1024)return say("Choose a JPG, PNG or WebP image up to 2 MB.");const rd=new FileReader();rd.onload=()=>act(()=>api(path,{method:"POST",body:{image_data:rd.result}}),message);rd.readAsDataURL(f);}
 
 RENDER.categories = async () => {
   const r = (await api("/categories")).categories;
@@ -180,9 +195,9 @@ RENDER.system = async () => {
   const s = await api("/system"), ix = s.index || {};
   const yn = (v, label) => `<tr><td>${label}</td><td>${v ? tag("on", "green") : tag("off", "amber")}</td></tr>`;
   $("view").innerHTML = `<div class="card"><h2>Services</h2><table><tbody>` +
-    yn(s.sqlite, "SQLite database") + yn(s.ollama, "Ollama (AI answers and embeddings)") + yn(s.faiss, "FAISS vector search (else exact NumPy search)") +
+    yn(s.mongodb, "MongoDB Atlas database") + yn(s.ollama, "Ollama (AI answers and embeddings)") + yn(s.faiss, "FAISS vector search (else exact NumPy search)") +
     yn(s.vision?.available, `Product photo model (${esc(s.vision?.model || "not configured")})`) +
-    yn(s.cache === "redis", "Redis cache (else in-memory)") + yn(s.postgis, "PostGIS (nearby farms)") + yn(s.osrm, "OSRM (road routes)") +
+    yn(s.cache === "redis", "Redis cache (else in-memory)") + yn(s.osrm, "OSRM (road routes)") +
     `</tbody></table></div>
     <div class="card"><h2>Assistant search index (RAG)</h2><p>Documents: <b>${esc(ix.count)}</b> · Embedder: <b>${esc(ix.embedder)}</b> · Built: ${esc(ix.built_at)}</p>
     <p class="muted">The embedder "hash" means Ollama was not running, so a simple built-in matcher is used. It is rebuilt automatically when products change. Product photo comparison uses a separate local vision model and always needs human review.</p>
@@ -214,4 +229,3 @@ ACTIONS.pricetest = async () => {
 RENDER.activity = async () => { $("view").innerHTML = logTable((await api("/activity")).activity); };
 
 RENDER[page]().catch(e => { if (e.message !== "Logged out") say(e.message); });
-

@@ -34,7 +34,7 @@ def validate(data_url):
     except (binascii.Error, ValueError):
         raise ImageError("The image could not be read.")
     if len(raw) > config.MAX_IMAGE_BYTES:
-        raise ImageError("The image is too large (maximum 1.5 MB).")
+        raise ImageError("The image is too large (maximum 2 MB).")
     ext = _kind(raw)
     if not ext:
         raise ImageError("The file is not a valid image.")

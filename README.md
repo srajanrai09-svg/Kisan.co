@@ -1,4 +1,4 @@
-# Local Farmer Market
+# Harit
 
 A marketplace where **farmers sell directly to nearby customers**. Everything on the site is listed by farmers: there are no sample products.
 
@@ -17,7 +17,7 @@ A marketplace where **farmers sell directly to nearby customers**. Everything on
 | Only farmers' products, real time | No seed data. A new product, price change, order or status change appears on other screens within about a second, without reloading |
 | Min and max price for farmers (RAG) | While adding a product the farmer sees the lowest, middle and highest price of similar products |
 
-Plus the earlier stack: Ollama (local AI), FAISS (vector search), SQLite (storage), PostGIS (nearby farms), OSRM (road distance and time), Redis (cache). All optional: if one is not running the app falls back. The admin panel's **System & AI** page shows what is on.
+Plus the stack: MongoDB Atlas (application data and geospatial search), Ollama (local AI), FAISS (vector search), OSRM (road distance and time), and optional Redis (cache). AI, routing and Redis have fallbacks; Atlas is required. The admin panel's **System & AI** page shows service status.
 
 ## Run it
 
@@ -26,14 +26,20 @@ cd farmer-market-backend
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
+$env:MONGODB_URI = "mongodb+srv://<user>:<password>@<cluster>/?retryWrites=true&w=majority"
+$env:MONGODB_DATABASE = "harit"
 uvicorn app.main:app --port 8000
 ```
 Open **http://localhost:8000/** (or double-click `run.bat`). Use a single worker: live updates are kept in the server's memory.
 
-For AI answers install Ollama and run `ollama pull llama3.2:3b` and `ollama pull nomic-embed-text`. For admin product-photo comparison, also run `ollama pull llava:7b` (or set `VISION_MODEL` to another Ollama vision model). For PostGIS and Redis run `docker compose up -d postgis redis`. Road routing needs a map extract (see `docker-compose.yml`). FAISS is optional: `pip install faiss-cpu` on Python 3.9 to 3.12; without it an exact NumPy search is used.
+For AI answers install Ollama and run `ollama pull llama3.2:3b` and `ollama pull nomic-embed-text`. For admin product-photo comparison, also run `ollama pull llava:7b` (or set `VISION_MODEL` to another Ollama vision model). Redis is optional. Road routing needs a map extract (see `docker-compose.yml`). FAISS is optional: `pip install faiss-cpu` on Python 3.9 to 3.12; without it an exact NumPy search is used.
+
+### Existing SQLite data
+
+Set `MONGODB_URI` and (if needed) `LEGACY_SQLITE_PATH`, then run `python scripts/migrate_sqlite_to_mongo.py`. It imports accounts, products, orders and their line items, feedback, categories, pincode coordinates, admin sessions and audit records. The source SQLite file is opened read-only. The Atlas destination must be empty for the first run; use `--resume` only to continue an interrupted import into that same destination. Existing uploaded image files must also be copied to the configured `UPLOAD_DIR`, because image bytes are stored as files rather than database records.
 
 ## Try the whole flow (2 minutes)
-1. Window 1: **Register** as a **Farmer**, press *Use my farm's location*, then add a product (try "Tomato", 40, 20 kg, with a photo).
+1. Window 1: **Register** as a **Farmer**, press *Use my farm's location*, then add a product (try "Tomato", 40, 20 kg, with a photo). If device GPS times out, the app tries the entered pincode as an approximate location.
 2. Window 2 (a private window): the product is already visible without logging in. Click **Register** (top right) as a **Customer**.
 3. Add it to the cart and **Place order**. The bill appears.
 4. Farmer: **Orders** → *Accept* → *Out for delivery*.
@@ -66,10 +72,12 @@ A pincode is placed on the map from farms registered in it. If none is, and inte
 - Text written by farmers is cleaned before it reaches an AI prompt and the assistant is told to ignore instructions inside it.
 - Payment is **not** handled online: the customer pays the farmer on delivery.
 
+The application rejects wildcard CORS. Set `CORS_ORIGINS` only to the exact frontend origin. Set `FORCE_HTTPS=1` in production. Configure Cloudflare Turnstile keys and set `REQUIRE_CAPTCHA=1` for public signup. Uploaded product photos are served only while linked to an active listing. MongoDB Atlas stores application records; authorization checks run in the API for each account and order. Rate limiting is in process memory and needs a shared limiter at multi-instance scale. The app has no incoming payment or webhook endpoint; its optional SMS integration is outbound only, so inbound webhook signatures are not applicable yet. `requirements.txt` sets patched minimums for FastAPI and Starlette; after installing dependencies, scan the resolved environment and keep a lockfile for repeatable deployment.
+
 ## Files
-- `app/main.py` API · `db.py` SQLite · `geo.py` PostGIS, OSRM, pincodes · `rag.py` customer assistant · `pricing.py` farmer price reference · `security.py` passwords, sessions, OTP · `events.py` live updates
-- `static/index.html` the website · all `data/*.txt` files are indexed as assistant guides · `data/price_reference.csv` indicative prices
-- Data is created in `data/` on first run (`market_v2.db`, `uploads/`, `index_v2/`, `secret.key`). Delete `market_v2.db` and `uploads/` to start from an empty market. An older `market.db` or `index/` folder from the previous version is no longer used and can be deleted.
+- `app/main.py` API · `db.py` persistence facade · `mongo_store.py` MongoDB Atlas · `geo.py` Atlas search, OSRM and pincodes · `rag.py` customer assistant · `pricing.py` farmer price reference · `security.py` passwords, sessions, OTP · `events.py` live updates
+- `static/index.html` and `static/app.js` the website · all `data/*.txt` files are indexed as assistant guides · `data/price_reference.csv` indicative prices
+- Local assets are created in `data/` on first run (`uploads/`, `index_v2/`, `secret.key`). Application records live in MongoDB Atlas. The Render persistent disk holds uploaded images, the assistant index and OTP secret.
 
 ## Before you put this on the internet
 Serve it over HTTPS, set `CORS_ORIGINS` to your site's address, back up `data/`, and connect a real SMS gateway. Also decide how disputes are handled: this app records orders and OTP-confirmed delivery, but it does not move money.
@@ -108,18 +116,19 @@ Forgot the password? Run `python set_admin_password.py` again. Setting it logs e
 
 ## Customer and farmer updates
 - Product pages show the description and ratings only after a customer submits feedback for a delivered purchase. Empty feedback stays empty; the app does not create sample ratings or sales.
-- **About Kisan.co** counts orders completed with the delivery OTP. It does not count pending, cancelled, or unpaid checkouts as sales.
+- **About Harit** counts orders completed with the delivery OTP. It does not count pending, cancelled, or unpaid checkouts as sales.
 - Customers can submit one rating per delivered order. Admin replies are visible to that customer and the farmer.
 - Farmers can submit complaints and read the market team's replies in **Feedback & help**. Admins can review and reply from **Feedback & complaints** and can block/unblock accounts from **Users**.
 - The main Shop page shows the real completed-delivery counter and About section above the listings. Shop, product detail, cart, orders, About, profile, farmer orders, and farmer help have separate browser-history routes. Product details show other currently listed products below.
-- Stock is checked and decremented inside one SQLite write transaction. If several people submit at the same time for the last unit, the first successful transaction gets it and later requests receive an out-of-stock message. This is immediate pay-on-delivery ordering; the app does not yet implement timed holds or online payment confirmation.
+- Stock is checked and decremented inside one MongoDB transaction. If several people submit at the same time for the last unit, the first successful transaction gets it and later requests receive an out-of-stock message. Atlas replica-set transactions are required. This is immediate pay-on-delivery ordering; the app does not yet implement timed holds or online payment confirmation.
 
-## Before deployment: integrations still needed
-This archive is a FastAPI server with SQLite, not a Netlify-only static site. Netlify can serve the website, but the Python API needs a separate always-on host or a backend rewrite. Supabase is not connected in this build. To finish that deployment, provide a Supabase project URL and public anon key, a private server-side service key (store it only as a deployment secret), the chosen API host, the Netlify site/repository URL, and any SMS and payment provider details. Never send passwords or secret keys in chat; enter them in the provider's secret settings.
+## Deployment: Vercel, Render and Atlas
+Connect this GitHub repository to Vercel and Render. The included `vercel.json` and `render.yaml` contain the frontend and API setup. In Vercel, set `HARIT_API_BASE` to the Render API URL and redeploy so the frontend build points to the API. In Render, set `MONGODB_URI` as a secret, set `CORS_ORIGINS` to the exact Vercel site origin, and set `ALLOWED_HOSTS` to the Render API host. Also set Turnstile site and secret keys. Configure Atlas network access for the Render service and create a database user with access only to the Harit database. Never put database credentials in frontend variables or commit them.
+
+Render also needs its persistent disk mounted at `/var/data` for uploaded images, the assistant index and OTP secret. These files are not part of the Atlas database migration. Review Render's persistent disk pricing before provisioning. The production hostnames in the manifests are defaults; update them if Vercel or Render assigns different names.
 
 Phone ownership verification at signup and timed `available → reserved → committed` payment holds also need an SMS verification provider and payment provider with server-side webhooks. The existing delivery OTP only confirms handover. Do not count a checkout as a sale until payment/delivery is confirmed.
 
 The assistant indexes every curated `data/*.txt` guide plus live catalogue records. Add factual guides there and use **System & AI → Rebuild index now** to refresh the search index. The admin product list includes **AI image check** when a product has a photo; it compares the photo with the listing text using the configured local Ollama vision model. This is a suggestion only. It does not verify identity, freshness, origin, or authenticity and does not publish, hide, or block automatically. Administrators review the original listing before acting. The feedback page also summarizes real submitted reviews with the local text model when it is available.
 
 The requested admin password is checked by the setup script for length, mixed case, and a number, then stored as a salted hash. It is not embedded in source code. Since the requested password was shared in this conversation, choose a different private password before using an internet-facing admin panel. Anyone with server/database access or control of the source can ultimately change server-side code; keep deployment and database access limited to trusted maintainers.
-

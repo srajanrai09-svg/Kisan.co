@@ -29,5 +29,24 @@ label{display:block;margin-bottom:10px;font-weight:600}label input{display:block
 .loginbody{display:grid;place-items:center;min-height:100vh}
 .loginbox{background:#fff;padding:28px;border-radius:14px;width:min(380px,92vw);box-shadow:0 4px 18px rgba(0,0,0,.12)}
 .loginbox h1{margin-top:0}.loginbox .btn{width:100%}
+.password-control{display:flex;align-items:stretch;gap:8px}.password-control input{flex:1;min-width:0}.password-control .btn{width:auto;min-width:72px}
 .ok{color:#1d5a2a}.bad{color:#8a1f14}
-
+/* Admin motion: quiet entrances and clear, short action feedback. */
+.top{box-shadow:0 5px 20px #173c351f;animation:admin-drop .55s cubic-bezier(.16,1,.3,1) both}
+.top nav a,.btn{transition:transform .2s cubic-bezier(.2,.85,.25,1),background-color .18s ease,box-shadow .2s ease}
+.top nav a:hover{transform:translateY(-2px)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 14px #173c3524}
+.btn:active{transform:scaleX(1.045) scaleY(.89);transition-duration:.08s}
+.btn:focus-visible,.top nav a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #cf9d68;outline-offset:3px}
+main>h1{animation:admin-rise .55s cubic-bezier(.16,1,.3,1) both}
+.card,.stats div{animation:admin-rise .6s cubic-bezier(.16,1,.3,1) both}
+.stats div:nth-child(2){animation-delay:65ms}.stats div:nth-child(3){animation-delay:130ms}.stats div:nth-child(4){animation-delay:195ms}
+.card{transition:transform .24s cubic-bezier(.2,.85,.25,1),box-shadow .24s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 9px 24px #173c351a}
+tbody tr{transition:background-color .16s ease}tbody tr:hover{background:#f2f6f1}
+.thumb{transition:transform .24s cubic-bezier(.2,.85,.25,1)}.thumb:hover{transform:scale(1.06) rotate(-1deg)}
+.msg.ok{animation:admin-confirm .42s cubic-bezier(.2,1.5,.4,1)}
+@keyframes admin-rise{from{opacity:0;transform:translateY(14px) scale(.99)}72%{opacity:1;transform:translateY(-2px) scale(1.005)}to{opacity:1;transform:none}}
+@keyframes admin-drop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@keyframes admin-confirm{0%{transform:scale(.97)}60%{transform:scale(1.025)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
